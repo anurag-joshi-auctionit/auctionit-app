@@ -57,9 +57,14 @@ export * from "@/components/ui/progress";
 export { ProgressRadial } from "@/components/ui/progress-radial";
 export type { ProgressRadialProps } from "@/components/ui/progress-radial";
 export * from "@/components/ui/popover";
+export * from "@/components/ui/radio-group";
 export * from "@/components/ui/select";
 export * from "@/components/ui/select-search";
 export * from "@/components/ui/select-search-multi";
+// `scroll-area` is deliberately NOT exported here: its only consumers are
+// select-search and select-search-multi, inside this directory, which import it
+// relatively. Not exporting an internal building block is hygiene, not drift -
+// the admin barrel exports it because admin feature code uses it directly.
 export * from "@/components/ui/separator";
 export * from "@/components/ui/sheet";
 export * from "@/components/ui/sidebar";

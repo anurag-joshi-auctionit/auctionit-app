@@ -1,5 +1,5 @@
 import { Checkbox, DatePicker, Input, Textarea } from "@/components/ui";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { RadioGroup, RadioGroupItem } from "@/components/ui";
 import type { RaStageQuestion } from "@/lib/ra-stages/types";
 
 const FILE_TYPE_LABEL: Record<string, string> = {
