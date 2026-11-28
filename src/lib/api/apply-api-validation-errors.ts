@@ -6,6 +6,7 @@ import type {
   UseFormReturn,
 } from "react-hook-form";
 import { toast } from "sonner";
+import { assertEnvelopeShape } from "./validation-envelope";
 
 export type ValidationErrorBody = {
   error?: string;
@@ -39,12 +40,41 @@ export function applyApiValidationErrors<T extends FieldValues>(
   }
 }
 
+/**
+ * Whether `setError(formPath)` can actually surface under a field.
+ *
+ * Walks the WHOLE dotted path, numeric segments indexing arrays. Checking only
+ * the first segment - as this did before - meant a server path like
+ * `plantLocations.0.panNumber` passed the check on a form whose field is
+ * `pan`, got setError'd on a path no FormField renders, and vanished with no
+ * toast and no console warning. Returning false here downgrades it to a toast,
+ * which is visible.
+ *
+ * A path that resolves to a composite (e.g. `location`) still counts as known:
+ * that is the name the FormField is registered under.
+ *
+ * NOTE: this file's first ~150 lines are duplicated verbatim in the sibling
+ * frontend. Sharing is deliberately off, so any change to this region must land
+ * in both repos in the same pull request, with the same diff.
+ */
 function isKnownFormField<T extends FieldValues>(
   form: UseFormReturn<T>,
   formPath: string,
 ): boolean {
-  const top = formPath.split(".")[0] ?? formPath;
-  return Object.prototype.hasOwnProperty.call(form.getValues(), top);
+  const segments = formPath.split(".");
+  let cursor: unknown = form.getValues();
+  for (const segment of segments) {
+    if (cursor == null || typeof cursor !== "object") return false;
+    if (Array.isArray(cursor)) {
+      const index = Number(segment);
+      if (!Number.isInteger(index) || index < 0 || index >= cursor.length) return false;
+      cursor = cursor[index];
+      continue;
+    }
+    if (!Object.prototype.hasOwnProperty.call(cursor, segment)) return false;
+    cursor = (cursor as Record<string, unknown>)[segment];
+  }
+  return true;
 }
 
 const FIELD_ERROR_META = new Set(["type", "message", "types", "ref"]);
@@ -114,6 +144,7 @@ export function applyFormApiErrors<T extends FieldValues>(
   },
 ): boolean {
   const validation = getValidationErrorBody(err);
+  if (validation) assertEnvelopeShape(validation, opts.fallbackMessage);
   if (!validation?.fieldErrors) {
     toast.error(err instanceof Error ? err.message : opts.fallbackMessage);
     return false;

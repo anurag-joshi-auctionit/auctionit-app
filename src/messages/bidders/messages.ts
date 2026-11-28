@@ -53,6 +53,10 @@ export const BiddersValidationMessages = {
   PASSWORD_REQUIRED: "Password is required.",
   PASSWORD_MIN_LENGTH: "Password must be at least 8 characters",
   USERNAME_REQUIRED: "Username is required.",
+  USERNAME_MAX: "Username must be at most 50 characters.",
+  COMPANY_NAME_MAX: "Company name must be at most 100 characters.",
+  NAME_MAX: "Name must be at most 100 characters.",
+  EMAIL_MAX: "Email must be at most 250 characters.",
 } as const;
 
 export const BiddersInfoMessages = {
