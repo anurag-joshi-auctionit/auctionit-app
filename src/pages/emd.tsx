@@ -58,6 +58,12 @@ import { Tag } from "@/components/ui/tag";
 import { Check, Copy01, Plus, SlashOctagon } from "@untitledui/icons";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  refundRequestSchema,
+  type RefundFormValues,
+  type RefundSubmitValues,
+} from "@/lib/emd/refund-schema";
 import { useSearchParams } from "react-router-dom";
 import { BidderAccountUnlinkedEmpty } from "@/components/bidder-account-unlinked-empty";
 import { getBidderForfeitureColumns } from "@/components/emd/forfeitures/bidder-forfeitures-columns";
@@ -445,11 +451,6 @@ function getRefundColumns(
   ];
 }
 
-type RefundFormValues = {
-  amount: number | null;
-  remarks: string;
-};
-
 const EMPTY_REFUND: RefundFormValues = { amount: null, remarks: "" };
 
 function RefundsPanel({
@@ -475,7 +476,12 @@ function RefundsPanel({
 
   const available = summaryQuery.data?.available ?? 0;
 
-  const form = useForm<RefundFormValues>({ defaultValues: EMPTY_REFUND });
+  const form = useForm<RefundFormValues, unknown, RefundSubmitValues>({
+    resolver: zodResolver(refundRequestSchema),
+    defaultValues: EMPTY_REFUND,
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
+  });
   useClearFieldErrorOnChange(form);
 
   useEffect(() => {
@@ -484,7 +490,8 @@ function RefundsPanel({
 
   const onSubmit = form.handleSubmit((values) => {
     raise.mutate(
-      { amount: values.amount ?? 0, remarks: values.remarks.trim() },
+      // the schema guarantees a positive amount and a trimmed remark
+      { amount: values.amount, remarks: values.remarks ?? "" },
       {
         onSuccess: () => onSheetOpenChange(false),
         onError: (err) =>

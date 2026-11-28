@@ -19,6 +19,12 @@ import {
 } from "@/components/ui";
 import { Loading01, PasscodeLock } from "@untitledui/icons";
 import { useEffect, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  otpSchema,
+  type OtpFormValues,
+  type OtpSubmitValues,
+} from "@/lib/auth/schemas";
 import { useForm } from "react-hook-form";
 import { applyFormApiErrors } from "@/lib/api/apply-api-validation-errors";
 import { useClearFieldErrorOnChange } from "@/lib/forms/use-clear-field-error-on-change";
@@ -31,10 +37,6 @@ type OtpFormProps = {
   onVerified: (user: SessionUser) => void | Promise<void>;
   onBack: () => void;
   onChallengeUpdated: (challenge: OtpChallenge) => void;
-};
-
-type OtpFormValues = {
-  otp: string;
 };
 
 function formatResendCountdown(totalSeconds: number): string {
@@ -52,7 +54,8 @@ export function OtpForm({
   const auth = useAuth();
   const [resending, setResending] = useState(false);
   const [resendIn, setResendIn] = useState(RESEND_COOLDOWN_SECONDS);
-  const form = useForm<OtpFormValues>({
+  const form = useForm<OtpFormValues, unknown, OtpSubmitValues>({
+    resolver: zodResolver(otpSchema),
     defaultValues: { otp: "" },
   });
   useClearFieldErrorOnChange(form);

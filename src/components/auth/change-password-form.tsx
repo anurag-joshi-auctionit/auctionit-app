@@ -18,6 +18,13 @@ import {
 } from "@/components/ui";
 import { Loading01, Lock01 } from "@untitledui/icons";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  changePasswordSchema,
+  changePasswordWithCurrentSchema,
+  type ChangePasswordSubmit,
+  type ChangePasswordValues,
+} from "@/lib/auth/schemas";
 import { applyFormApiErrors } from "@/lib/api/apply-api-validation-errors";
 import { useClearFieldErrorOnChange } from "@/lib/forms/use-clear-field-error-on-change";
 
@@ -33,12 +40,6 @@ type ChangePasswordFormProps = {
   onBackToLogin?: () => void;
 };
 
-type ChangePasswordValues = {
-  currentPassword: string;
-  newPassword: string;
-  confirmPassword: string;
-};
-
 export function ChangePasswordForm({
   resetToken = null,
   forced = false,
@@ -47,19 +48,26 @@ export function ChangePasswordForm({
 }: ChangePasswordFormProps) {
   const auth = useAuth();
   const usingToken = Boolean(resetToken?.trim());
-  const form = useForm<ChangePasswordValues>({
+  // The token flow has no current password to supply, so the required-field
+  // set differs. resetToken comes from props and does not change while the
+  // form is open, so choosing the resolver once is safe.
+  const form = useForm<ChangePasswordValues, unknown, ChangePasswordSubmit>({
+    resolver: zodResolver(
+      usingToken ? changePasswordSchema : changePasswordWithCurrentSchema,
+    ),
     defaultValues: {
       currentPassword: "",
       newPassword: "",
       confirmPassword: "",
     },
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
   });
   useClearFieldErrorOnChange(form);
 
   const onSubmit = form.handleSubmit(async (values) => {
-    const currentPassword = values.currentPassword.trim();
-    const newPassword = values.newPassword.trim();
-    const confirmPassword = values.confirmPassword.trim();
+    // already trimmed and cross-checked by the schema
+    const { currentPassword, newPassword, confirmPassword } = values;
     try {
       if (usingToken && resetToken) {
         await auth.api.changePasswordWithToken({

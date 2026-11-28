@@ -20,18 +20,17 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  bankAccountUpdateSchema,
+  type BankAccountUpdateSubmit,
+  type BankAccountUpdateValues,
+} from "@/lib/bank-account/schemas";
 import { FormSheet } from "@/components/form-sheet";
 import { applyFormApiErrors } from "@/lib/api/apply-api-validation-errors";
 import { useClearFieldErrorOnChange } from "@/lib/forms/use-clear-field-error-on-change";
 
-type FormValues = {
-  bankAccount: string;
-  bankName: string;
-  bankIfsc: string;
-  cheque: FileList | null;
-};
-
-const emptyValues: FormValues = {
+const emptyValues: BankAccountUpdateValues = {
   bankAccount: "",
   bankName: "",
   bankIfsc: "",
@@ -48,7 +47,12 @@ export function BankAccountUpdateEditor({
   const { api } = useAuth();
   const queryClient = useQueryClient();
 
-  const form = useForm<FormValues>({
+  const form = useForm<
+    BankAccountUpdateValues,
+    unknown,
+    BankAccountUpdateSubmit
+  >({
+    resolver: zodResolver(bankAccountUpdateSchema),
     defaultValues: emptyValues,
     mode: "onSubmit",
     reValidateMode: "onSubmit",
@@ -61,10 +65,11 @@ export function BankAccountUpdateEditor({
   }, [open, form]);
 
   const mutation = useMutation({
-    mutationFn: async (values: FormValues) => {
-      const account = values.bankAccount.trim();
-      const name = values.bankName.trim();
-      const ifsc = values.bankIfsc.trim().toUpperCase();
+    mutationFn: async (values: BankAccountUpdateSubmit) => {
+      // trimmed and upper-cased by the schema; the cheque is guaranteed present
+      const account = values.bankAccount;
+      const name = values.bankName;
+      const ifsc = values.bankIfsc;
       const cheque = values.cheque?.[0];
 
       const formData = new FormData();

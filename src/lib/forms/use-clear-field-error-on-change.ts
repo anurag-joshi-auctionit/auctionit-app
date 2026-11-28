@@ -7,9 +7,11 @@ import type { FieldPath, FieldValues, UseFormReturn } from "react-hook-form";
  * Used by server-only editors: API errors via `applyFormApiErrors` (`type: "server"`).
  * Does not re-run validation — errors only return on the next submit.
  */
-export function useClearFieldErrorOnChange<T extends FieldValues>(
-  form: UseFormReturn<T>,
-) {
+export function useClearFieldErrorOnChange<
+  T extends FieldValues,
+  TContext = unknown,
+  TTransformed extends FieldValues = T,
+>(form: UseFormReturn<T, TContext, TTransformed>) {
   useEffect(() => {
     const sub = form.watch((_, info) => {
       if (info.type !== "change" || !info.name) return;

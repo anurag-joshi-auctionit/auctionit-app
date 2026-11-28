@@ -29,8 +29,12 @@ export function getValidationErrorBody(
   return null;
 }
 
-export function applyApiValidationErrors<T extends FieldValues>(
-  form: UseFormReturn<T>,
+export function applyApiValidationErrors<
+  T extends FieldValues,
+  TContext = unknown,
+  TTransformed extends FieldValues = T,
+>(
+  form: UseFormReturn<T, TContext, TTransformed>,
   fieldErrors: Record<string, string[]>,
   pathMap?: Record<string, FieldPath<T>>,
 ) {
@@ -57,8 +61,12 @@ export function applyApiValidationErrors<T extends FieldValues>(
  * frontend. Sharing is deliberately off, so any change to this region must land
  * in both repos in the same pull request, with the same diff.
  */
-function isKnownFormField<T extends FieldValues>(
-  form: UseFormReturn<T>,
+function isKnownFormField<
+  T extends FieldValues,
+  TContext = unknown,
+  TTransformed extends FieldValues = T,
+>(
+  form: UseFormReturn<T, TContext, TTransformed>,
   formPath: string,
 ): boolean {
   const segments = formPath.split(".");
@@ -116,9 +124,11 @@ export function collectServerErrorPaths(
  * Clear only errors previously applied from the API (`type: "server"`).
  * Leaves `manual` / client validation errors alone.
  */
-export function clearServerErrors<T extends FieldValues>(
-  form: UseFormReturn<T>,
-) {
+export function clearServerErrors<
+  T extends FieldValues,
+  TContext = unknown,
+  TTransformed extends FieldValues = T,
+>(form: UseFormReturn<T, TContext, TTransformed>) {
   const paths = collectServerErrorPaths(
     form.formState.errors as FieldErrors<FieldValues>,
   );
@@ -134,8 +144,12 @@ export function clearServerErrors<T extends FieldValues>(
  * When a 400/409 validation body is present, previous `type: "server"` errors
  * are cleared first so the response replaces (not unions) the displayed set.
  */
-export function applyFormApiErrors<T extends FieldValues>(
-  form: UseFormReturn<T>,
+export function applyFormApiErrors<
+  T extends FieldValues,
+  TContext = unknown,
+  TTransformed extends FieldValues = T,
+>(
+  form: UseFormReturn<T, TContext, TTransformed>,
   err: unknown,
   opts: {
     /** API field name → form field path (may be a nested string path). */

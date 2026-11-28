@@ -210,28 +210,52 @@ export const optionalIdString = () =>
     .transform((v) => (v == null || v === "" ? null : Number(v)))
     .refine((v) => v === null || (Number.isInteger(v) && v > 0));
 
-/** A `<select>` over a fixed set whose empty state is `""` or null. */
+/**
+ * A `<select>` whose empty state is the `""` sentinel. Input is `T | ""`,
+ * output is `T`, so the sentinel never escapes into a request body - and, as
+ * with requiredNumber, the input type stays precise instead of `unknown`.
+ */
 export function requiredEnumSelect<const T extends readonly [string, ...string[]]>(
   values: T,
   message: string,
 ) {
-  return z.preprocess(
-    (v) => (v === "" || v === null ? undefined : v),
-    z.enum(values, { error: message }),
-  );
+  return z
+    // the union's own error must carry the message too, otherwise a value
+    // outside the set surfaces zod's generic "Invalid input"
+    .union([z.enum(values), z.literal(""), z.null()], { error: message })
+    .transform((v, ctx) => {
+    if (v === "" || v === null) {
+      ctx.addIssue({ code: "custom", message });
+      return z.NEVER;
+    }
+    return v;
+  });
 }
 
 /* ── numbers ──────────────────────────────────────────────────────────── */
 
 type NumOpts = { min?: number; max?: number; int?: boolean; rangeMessage?: string };
 
-/** Input `number | null` (blank numeric input), output `number`. */
+/**
+ * Input `number | null` (what a blank numeric input stores), output `number`.
+ *
+ * Deliberately NOT z.preprocess: that widens the input type to `unknown`,
+ * which propagates into useForm's TFieldValues and breaks Control typing at
+ * every FormField. A nullable number plus a transform keeps the input type
+ * precise, which is the entire point of this layer.
+ */
 export function requiredNumber(message: string, o?: NumOpts) {
   let n = z.number({ error: message });
   if (o?.int) n = n.int(o.rangeMessage ?? message);
   if (o?.min != null) n = n.min(o.min, o.rangeMessage ?? message);
   if (o?.max != null) n = n.max(o.max, o.rangeMessage ?? message);
-  return z.preprocess((v) => (v === null || v === "" ? undefined : v), n);
+  return n.nullable().transform((v, ctx) => {
+    if (v === null) {
+      ctx.addIssue({ code: "custom", message });
+      return z.NEVER;
+    }
+    return v;
+  });
 }
 
 /** Input `number | null`, output `number | null`. */

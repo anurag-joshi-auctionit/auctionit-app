@@ -23,6 +23,12 @@ import {
 import { Loading01, PasscodeLock } from "@untitledui/icons";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  forgotPasswordSchema,
+  type ForgotPasswordSubmit,
+  type ForgotPasswordValues,
+} from "@/lib/auth/schemas";
 import { useNavigate } from "react-router-dom";
 import { applyFormApiErrors } from "@/lib/api/apply-api-validation-errors";
 import { useClearFieldErrorOnChange } from "@/lib/forms/use-clear-field-error-on-change";
@@ -33,12 +39,6 @@ const RESEND_COOLDOWN_SECONDS = 120;
 type ForgotPasswordFormProps = {
   onTitleChange?: (title: string) => void;
   onBack: () => void;
-};
-
-type IdentifyFormValues = {
-  userLoginName: string;
-  phone: string;
-  otp: string;
 };
 
 function formatResendCountdown(totalSeconds: number): string {
@@ -58,8 +58,15 @@ export function ForgotPasswordForm({
   const [resendIn, setResendIn] = useState(0);
   const otpInputRef = useRef<HTMLInputElement>(null);
 
-  const identifyForm = useForm<IdentifyFormValues>({
-    defaultValues: { userLoginName: "", phone: "", otp: "" },
+  const identifyForm = useForm<
+    ForgotPasswordValues,
+    unknown,
+    ForgotPasswordSubmit
+  >({
+    resolver: zodResolver(forgotPasswordSchema),
+    defaultValues: { phase: "identify", userLoginName: "", phone: "", otp: "" },
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
   });
   useClearFieldErrorOnChange(identifyForm);
 
@@ -92,32 +99,14 @@ export function ForgotPasswordForm({
   };
 
   const onSendOtp = async () => {
+    // Validate just this phase's fields against the same schema. trigger runs
+    // the resolver and keeps only the named fields' errors, so the OTP rule -
+    // which is conditional on `phase` - stays out of the way until it applies.
+    const valid = await identifyForm.trigger(["userLoginName", "phone"]);
+    if (!valid) return;
     const values = identifyForm.getValues();
     const userLoginName = values.userLoginName.trim();
     const phone = values.phone.trim();
-    let valid = true;
-
-    if (!userLoginName) {
-      identifyForm.setError("userLoginName", {
-        type: "manual",
-        message: AuthValidationMessages.USERNAME_REQUIRED,
-      });
-      valid = false;
-    }
-    if (!phone) {
-      identifyForm.setError("phone", {
-        type: "manual",
-        message: AuthValidationMessages.PHONE_REQUIRED,
-      });
-      valid = false;
-    } else if (!/^\d{10}$/.test(phone)) {
-      identifyForm.setError("phone", {
-        type: "manual",
-        message: AuthValidationMessages.INVALID_PHONE,
-      });
-      valid = false;
-    }
-    if (!valid) return;
 
     identifyForm.clearErrors(["userLoginName", "phone"]);
     setSendingOtp(true);
@@ -173,13 +162,6 @@ export function ForgotPasswordForm({
       });
       return;
     }
-    if (values.otp.length !== OTP_LENGTH) {
-      identifyForm.setError("otp", {
-        type: "manual",
-        message: AuthValidationMessages.OTP_INVALID_LENGTH,
-      });
-      return;
-    }
     try {
       const { resetToken: token } = await auth.api.verifyForgotPasswordOtp(
         challenge.challengeId,
@@ -200,6 +182,12 @@ export function ForgotPasswordForm({
   const verifyingOtp = identifyForm.formState.isSubmitting;
   const busy = verifyingOtp || sendingOtp;
   const otpSent = challenge != null;
+
+  // Keep the schema's discriminant in step with the challenge: the OTP rule is
+  // conditional on `phase`, so it must switch on exactly when an OTP exists.
+  useEffect(() => {
+    identifyForm.setValue("phase", otpSent ? "verify" : "identify");
+  }, [otpSent, identifyForm]);
   const otpValue = identifyForm.watch("otp");
   const otpComplete = otpValue.length === OTP_LENGTH;
 
