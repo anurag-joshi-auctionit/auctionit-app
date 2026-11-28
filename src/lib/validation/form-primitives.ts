@@ -172,7 +172,11 @@ export function commaSeparated(opts: {
       if (!parts.every((p) => opts.regex.test(norm(p))))
         ctx.addIssue({ code: "custom", message: opts.invalidMessage });
     })
-    .transform((v) => splitList(v).map(norm));
+    // Output a normalised comma-joined STRING, exactly as the API's
+    // lowercaseCommaSeparatedEmails does. Returning an array would change the
+    // field's value type between input and output and diverge from the wire
+    // format the server expects back.
+    .transform((v) => splitList(v).map(norm).join(", "));
 }
 
 export const commaSeparatedEmails = (invalidMessage: string, requiredMessage?: string) =>

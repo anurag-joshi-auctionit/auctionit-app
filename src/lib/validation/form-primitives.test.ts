@@ -200,7 +200,8 @@ describe("composites", () => {
 
   it("commaSeparatedEmails validates each entry", () => {
     const s = commaSeparatedEmails(BAD, REQ);
-    expect(out(s, "a@b.com, c@d.com")).toEqual(["a@b.com", "c@d.com"]);
+    // a normalised comma-joined string, matching the API's wire format
+    expect(out(s, "a@b.com, C@D.com")).toBe("a@b.com, c@d.com");
     expect(msg(s, "")).toBe(REQ);
     expect(msg(s, "a@b.com, nope")).toBe(BAD);
   });
