@@ -5,11 +5,7 @@ RUN corepack enable && corepack prepare pnpm@10.33.2 --activate
 
 WORKDIR /app
 
-COPY pnpm-workspace.yaml pnpm-lock.yaml package.json ./
-COPY packages/authz/package.json    packages/authz/
-COPY packages/lib/package.json      packages/lib/
-COPY packages/messages/package.json packages/messages/
-COPY packages/ui/package.json       packages/ui/
+COPY pnpm-lock.yaml package.json ./
 
 RUN pnpm install --frozen-lockfile
 

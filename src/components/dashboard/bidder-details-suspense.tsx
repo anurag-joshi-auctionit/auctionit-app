@@ -1,4 +1,4 @@
-import { Skeleton } from "@auctionit/ui";
+import { Skeleton } from "@/components/ui";
 
 export function BidderDetailsSuspense() {
   return (

@@ -1,4 +1,4 @@
-import { Button, createSelectColumn, formatCurrency, formatDateTime, type ColumnDef } from "@auctionit/ui";
+import { Button, createSelectColumn, formatCurrency, formatDateTime, type ColumnDef } from "@/components/ui";
 import { StatusCell } from "@/components/auctions/auction-approval-draft";
 import type { PortalApprovalLot } from "@/components/auctions/auction-approval-types";
 import { lotDisplayLabel } from "@/lib/portal-display-labels";

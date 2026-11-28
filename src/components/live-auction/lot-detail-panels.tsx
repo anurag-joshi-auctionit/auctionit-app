@@ -1,13 +1,13 @@
-import { useAuth } from "@auctionit/lib";
-import { bidStepLabel } from "@auctionit/lib/bid-increment-vs-price";
-import { ClientPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { useAuth } from "@/shared";
+import { bidStepLabel } from "@/shared/bid-increment-vs-price";
+import { ClientPortalAuctionMessages } from "@/messages/auctions/messages";
 import {
   Button,
   ListDataTable,
   Spinner,
   formatCurrency,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { XClose } from "@untitledui/icons";
 import { useMemo, type ReactNode } from "react";

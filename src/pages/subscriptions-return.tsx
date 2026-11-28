@@ -1,4 +1,4 @@
-import { BidderSubscriptionMessages } from "@auctionit/messages/subscriptions";
+import { BidderSubscriptionMessages } from "@/messages/subscriptions/messages";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";

@@ -1,5 +1,5 @@
 import { AuctionGroupsClient } from "@/components/auctions/auction-groups-client";
-import { ClientPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { ClientPortalAuctionMessages } from "@/messages/auctions/messages";
 
 export function ClosedAuctionsPageClient() {
   return (

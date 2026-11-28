@@ -7,7 +7,7 @@ import {
   InputGroupInput,
   Label,
   Spinner,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import {
   bidDirectionFor,
   lotStartLeft,

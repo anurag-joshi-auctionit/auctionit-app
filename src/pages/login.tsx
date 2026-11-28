@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import { Navigate } from "react-router-dom";
 import { AuthCard } from "@/components/auth/auth-card";
 import { AuthLayout } from "@/components/auth/auth-layout";

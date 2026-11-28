@@ -5,7 +5,7 @@ import {
   formatCurrency,
   HammerIcon,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { InfoCircle } from "@untitledui/icons";
 import {
   formatCountdown,

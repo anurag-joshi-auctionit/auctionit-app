@@ -1,4 +1,4 @@
-import { Button, formatCurrency, type ColumnDef } from "@auctionit/ui";
+import { Button, formatCurrency, type ColumnDef } from "@/components/ui";
 import { InfoCircle } from "@untitledui/icons";
 import { useMemo, useRef } from "react";
 import { SealedBidCell } from "@/components/live-auction/sealed-bid-cell";

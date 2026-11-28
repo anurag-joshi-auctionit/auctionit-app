@@ -1,9 +1,9 @@
 import { Suspense, useEffect } from "react";
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   DATE_RANGE_PRESET,
   DateRangePicker,
-} from "@auctionit/ui/components/ui/date-range";
+} from "@/components/ui/date-range";
 import {
   SelectSearch,
   SelectSearchCommand,
@@ -18,7 +18,7 @@ import {
   Skeleton,
   formatDateParam,
   isSelectSearchClear,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { bidderDashboardKeys } from "@/components/bidder-dashboard/query-keys";
 import type {

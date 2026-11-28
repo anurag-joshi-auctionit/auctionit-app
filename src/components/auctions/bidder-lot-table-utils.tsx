@@ -10,7 +10,7 @@ import {
   SelectSearchMultiList,
   SelectSearchMultiTrigger,
   SelectSearchMultiValue,
-} from "@auctionit/ui";
+} from "@/components/ui";
 
 const EMPTY_PLANT = "__none__";
 

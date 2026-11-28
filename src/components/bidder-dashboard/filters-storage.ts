@@ -1,4 +1,4 @@
-import { formatDateParam } from "@auctionit/ui";
+import { formatDateParam } from "@/components/ui";
 
 const STORAGE_KEY_PREFIX = "auctionit.bidder-dashboard.filters";
 

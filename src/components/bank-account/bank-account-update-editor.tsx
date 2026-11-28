@@ -1,10 +1,10 @@
-import { ApiError, useAuth } from "@auctionit/lib";
+import { ApiError, useAuth } from "@/shared";
 import {
   BiddersErrorMessages,
   BiddersSuccessMessages,
   BiddersValidationMessages,
-} from "@auctionit/messages/bidders";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
+} from "@/messages/bidders/messages";
+import { BidderAccountMessages } from "@/messages/emd/messages";
 import {
   Card,
   CardContent,
@@ -16,7 +16,7 @@ import {
   FormMessage,
   Input,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";

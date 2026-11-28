@@ -1,5 +1,5 @@
-import { BidderRaStagesStatusMessages } from "@auctionit/messages/bidder-ra-stages";
-import { ApiError } from "@auctionit/lib";
+import { BidderRaStagesStatusMessages } from "@/messages/bidder-ra-stages/messages";
+import { ApiError } from "@/shared";
 import {
   Badge,
   Button,
@@ -13,7 +13,7 @@ import {
   formatDateTime,
   toast,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { Edit05, Loading01, Save01 } from "@untitledui/icons";
 import React, { useMemo, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";

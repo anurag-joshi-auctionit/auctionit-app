@@ -1,4 +1,4 @@
-import { Button, Spinner } from "@auctionit/ui";
+import { Button, Spinner } from "@/components/ui";
 
 export type SubscriptionsReturnViewProps = {
   title: string;

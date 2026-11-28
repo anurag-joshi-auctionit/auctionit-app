@@ -1,5 +1,5 @@
 import { AuctionGroupsBidder } from "@/components/auctions/auction-groups-bidder";
-import { BidderPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { BidderPortalAuctionMessages } from "@/messages/auctions/messages";
 
 export function ClosedAuctionsPageBidder() {
   return (

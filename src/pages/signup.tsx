@@ -1,8 +1,8 @@
-import { ApiError, useAuth } from "@auctionit/lib";
+import { ApiError, useAuth } from "@/shared";
 import {
   BiddersErrorMessages,
   BiddersSuccessMessages,
-} from "@auctionit/messages/bidders";
+} from "@/messages/bidders/messages";
 import {
   Button,
   Form,
@@ -18,7 +18,7 @@ import {
   InputGroupInput,
   InputPhone,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { CheckCircle, Loading02, User01, XCircle } from "@untitledui/icons";
 import { useRef, useState } from "react";
 import { useForm, type UseFormReturn } from "react-hook-form";

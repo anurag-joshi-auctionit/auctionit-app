@@ -1,4 +1,4 @@
-import { Input } from "@auctionit/ui";
+import { Input } from "@/components/ui";
 import type { ComponentProps } from "react";
 import {
   GSTIN_MAX_LENGTH,
@@ -7,7 +7,7 @@ import {
   normalizePincodeInput,
   PAN_MAX_LENGTH,
   PINCODE_MAX_LENGTH,
-} from "@auctionit/lib/validation";
+} from "@/lib/validation/formatted-input";
 
 type FormattedInputProps = Omit<
   ComponentProps<typeof Input>,

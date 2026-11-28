@@ -4,7 +4,7 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { Loading02, Save01 } from "@untitledui/icons";
 import type { FormEvent, ReactNode } from "react";
 

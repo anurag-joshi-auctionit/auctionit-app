@@ -9,7 +9,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import type {
   ApprovalDraftContextValue,
   ApprovalStatusValue,

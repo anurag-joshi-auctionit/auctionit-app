@@ -9,7 +9,7 @@ import {
   SelectSearchList,
   SelectSearchTrigger,
   SelectSearchValue,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { ClosedAuctionsDateFilter } from "@/components/auctions/closed-auctions-date-filter";
 import type { DashboardClientOption } from "@/components/dashboard/types";
 import { clientDisplayLabel } from "@/lib/portal-display-labels";

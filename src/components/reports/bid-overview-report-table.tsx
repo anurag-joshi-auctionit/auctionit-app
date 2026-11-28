@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { useAuth } from "@auctionit/lib";
-import { ClientReportsMessages } from "@auctionit/messages/reports";
+import { useAuth } from "@/shared";
+import { ClientReportsMessages } from "@/messages/reports/messages";
 import {
   DataPanelError,
   formatCurrency,
@@ -8,7 +8,7 @@ import {
   formatTimeOfDay,
   ListDataTable,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { reportKeys } from "@/components/reports/query-keys";
 import type {

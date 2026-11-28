@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { useAuth } from "@auctionit/lib";
-import { BidderDashboardMessages } from "@auctionit/messages/bidder-dashboard";
+import { useAuth } from "@/shared";
+import { BidderDashboardMessages } from "@/messages/bidder-dashboard/messages";
 import {
   Card,
   CardContent,
@@ -12,7 +12,7 @@ import {
   HelpText,
   IllustratedEmpty,
   type ChartConfig,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { bidderDashboardKeys } from "@/components/bidder-dashboard/query-keys";

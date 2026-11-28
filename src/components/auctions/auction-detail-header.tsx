@@ -1,4 +1,4 @@
-import { formatDate, PageHeader, Separator } from "@auctionit/ui";
+import { formatDate, PageHeader, Separator } from "@/components/ui";
 import { auctionDisplayLabel } from "@/lib/portal-display-labels";
 
 export type AuctionDetailHeaderAuction = {

@@ -1,11 +1,11 @@
-import { useAuth } from "@auctionit/lib";
-import { ClientPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { useAuth } from "@/shared";
+import { ClientPortalAuctionMessages } from "@/messages/auctions/messages";
 import {
   DataPanelError,
   IllustratedEmpty,
   PageHeader,
   Skeleton,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";

@@ -1,5 +1,5 @@
-import { ApiError } from "@auctionit/lib";
-import { LiveBidMessages } from "@auctionit/messages";
+import { ApiError } from "@/shared";
+import { LiveBidMessages } from "@/messages";
 import {
   manualBidAmountError,
   rankBidAmountError,

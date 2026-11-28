@@ -1,9 +1,9 @@
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   AuthErrorMessages,
   AuthSuccessMessages,
   AuthValidationMessages,
-} from "@auctionit/messages/auth";
+} from "@/messages/auth/messages";
 import {
   Button,
   Form,
@@ -15,7 +15,7 @@ import {
   FormMessage,
   InputPassword,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { Loading01, Lock01 } from "@untitledui/icons";
 import { useForm } from "react-hook-form";
 import { applyFormApiErrors } from "@/lib/api/apply-api-validation-errors";

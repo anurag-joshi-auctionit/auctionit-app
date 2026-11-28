@@ -1,4 +1,4 @@
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   FormControl,
   FormLabel,
@@ -12,7 +12,7 @@ import {
   SelectSearchList,
   SelectSearchTrigger,
   SelectSearchValue,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 

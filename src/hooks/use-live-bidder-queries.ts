@@ -1,4 +1,4 @@
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import type { LiveAuctionListItem } from "@/lib/use-live-auction";

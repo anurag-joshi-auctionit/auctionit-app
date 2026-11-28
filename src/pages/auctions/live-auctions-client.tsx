@@ -1,4 +1,4 @@
-import { PageHeader, cn } from "@auctionit/ui";
+import { PageHeader, cn } from "@/components/ui";
 import { useCallback, useState } from "react";
 import { LiveLotsPanelClient } from "@/components/auctions/live-lots-panel-client";
 import { formatAgo } from "@/lib/live-auction-url";

@@ -1,4 +1,4 @@
-import { IllustratedEmpty, PageHeader } from "@auctionit/ui";
+import { IllustratedEmpty, PageHeader } from "@/components/ui";
 import { SealedBidWindowsBidder } from "@/components/auctions/sealed-bid-windows-bidder";
 import { useSealedWindowAuctions } from "@/hooks/use-sealed-bids";
 

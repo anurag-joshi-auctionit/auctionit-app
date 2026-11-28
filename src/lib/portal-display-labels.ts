@@ -1,4 +1,4 @@
-import { PortalEntityDisplayMessages } from "@auctionit/messages/auctions";
+import { PortalEntityDisplayMessages } from "@/messages/auctions/messages";
 
 export function auctionDisplayLabel(
   auctionNumber: string | null | undefined,

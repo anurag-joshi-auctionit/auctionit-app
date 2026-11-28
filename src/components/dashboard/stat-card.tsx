@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowDown, ArrowUp, Minus } from "@untitledui/icons";
-import { Card, CardContent, HelpText, cn, formatCurrencyIndian } from "@auctionit/ui";
+import { Card, CardContent, HelpText, cn, formatCurrencyIndian } from "@/components/ui";
 import type { MetricWithDelta } from "@/components/dashboard/types";
 
 export type DashboardStatTone =

@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { AuthProvider, hasRole } from "@auctionit/lib";
-import { ThemeProvider, Toaster } from "@auctionit/ui";
+import { AuthProvider, hasRole } from "@/shared";
+import { ThemeProvider, Toaster } from "@/components/ui";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";

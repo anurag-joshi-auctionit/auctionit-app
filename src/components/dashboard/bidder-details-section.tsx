@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   SelectSearch,
   SelectSearchCommand,
@@ -13,7 +13,7 @@ import {
   SelectSearchValue,
   Skeleton,
   isSelectSearchClear,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { BidderDetailsError } from "@/components/dashboard/bidder-details-error";
 import { dashboardKeys } from "@/components/dashboard/query-keys";

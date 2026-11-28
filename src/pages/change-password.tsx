@@ -1,5 +1,5 @@
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import { AuthCard } from "@/components/auth/auth-card";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { ChangePasswordForm } from "@/components/auth/change-password-form";

@@ -1,4 +1,4 @@
-import { type ColumnDef, formatCurrency, formatDate } from "@auctionit/ui";
+import { type ColumnDef, formatCurrency, formatDate } from "@/components/ui";
 import type { MyEmdForfeiture } from "@/lib/emd/types";
 
 export function getBidderForfeitureColumns(): ColumnDef<MyEmdForfeiture>[] {

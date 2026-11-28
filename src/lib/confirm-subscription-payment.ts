@@ -1,4 +1,4 @@
-import type { ApiClient } from "@auctionit/lib";
+import type { ApiClient } from "@/shared";
 
 export type SubscriptionVerifyStatus = "completed" | "pending" | "failed";
 

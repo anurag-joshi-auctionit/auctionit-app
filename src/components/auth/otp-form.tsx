@@ -1,8 +1,8 @@
-import { useAuth, type OtpChallenge, type SessionUser } from "@auctionit/lib";
+import { useAuth, type OtpChallenge, type SessionUser } from "@/shared";
 import {
   AuthErrorMessages,
   AuthSuccessMessages,
-} from "@auctionit/messages/auth";
+} from "@/messages/auth/messages";
 import {
   Button,
   Form,
@@ -16,7 +16,7 @@ import {
   InputOTPSlot,
   Separator,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { Loading01, PasscodeLock } from "@untitledui/icons";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";

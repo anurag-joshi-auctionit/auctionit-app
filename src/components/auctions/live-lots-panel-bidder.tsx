@@ -1,4 +1,4 @@
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   Accordion,
   AccordionContent,
@@ -39,11 +39,11 @@ import {
   SelectSearchMultiValue,
   SelectSearchTrigger,
   SelectSearchValue,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import {
   FILTER_CLEAR,
   isFilterClear,
-} from "@auctionit/ui/lib/filters/constants";
+} from "@/lib/ui/filters/constants";
 import type { ExpandedState, OnChangeFn } from "@tanstack/react-table";
 import { AlertTriangle, Heart } from "@untitledui/icons";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -81,8 +81,8 @@ import {
   auctionDisplayLabel,
   clientDisplayLabel,
 } from "@/lib/portal-display-labels";
-import { LiveBidMessages } from "@auctionit/messages";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
+import { LiveBidMessages } from "@/messages";
+import { BidderAccountMessages } from "@/messages/emd/messages";
 
 export type LiveLotsPanelBidderStatus = {
   connected: boolean;

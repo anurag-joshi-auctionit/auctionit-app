@@ -1,12 +1,12 @@
-import { bidStepLabel } from "@auctionit/lib";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
+import { bidStepLabel } from "@/shared";
+import { BidderAccountMessages } from "@/messages/emd/messages";
 import {
   formatCurrency,
   formatTimeOfDay,
   IllustratedEmpty,
   ListDataTable,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMemo } from "react";
 import {
   bidderLotSearchFilter,

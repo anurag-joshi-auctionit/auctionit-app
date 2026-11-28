@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { RowSelectionState } from "@tanstack/react-table";
-import { ApiError, useAuth } from "@auctionit/lib";
+import { ApiError, useAuth } from "@/shared";
 import {
   AuctionsErrorMessages,
   AuctionsSuccessMessages,
   ClientPortalAuctionMessages,
-} from "@auctionit/messages/auctions";
+} from "@/messages/auctions/messages";
 import {
   Badge,
   Button,
@@ -25,7 +25,7 @@ import {
   SelectSearchTrigger,
   SelectSearchValue,
   Skeleton,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loading02, Save01, XClose } from "@untitledui/icons";
 import { toast } from "sonner";

@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import { useAuth } from "@auctionit/lib";
-import { ClientDashboardMessages } from "@auctionit/messages/client-dashboard";
+import { useAuth } from "@/shared";
+import { ClientDashboardMessages } from "@/messages/client-dashboard/messages";
 import {
   ListDataTable,
   STATS_CARD_CLASS,
   STATS_STRIP_CLASS,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { dashboardKeys } from "@/components/dashboard/query-keys";
 import { DashboardStatCard } from "@/components/dashboard/stat-card";

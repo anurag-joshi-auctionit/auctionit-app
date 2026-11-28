@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button } from "@auctionit/ui";
+import { Button } from "@/components/ui";
 
 export function AuthLayout({ children }: { children: ReactNode }) {
   const year = new Date().getFullYear();

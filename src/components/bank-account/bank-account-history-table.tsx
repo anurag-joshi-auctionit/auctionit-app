@@ -1,5 +1,5 @@
-import { BiddersErrorMessages } from "@auctionit/messages/bidders";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
+import { BiddersErrorMessages } from "@/messages/bidders/messages";
+import { BidderAccountMessages } from "@/messages/emd/messages";
 import {
   Badge,
   Button,
@@ -7,8 +7,8 @@ import {
   Skeleton,
   formatDateTime,
   type ColumnDef,
-} from "@auctionit/ui";
-import { useAuth } from "@auctionit/lib";
+} from "@/components/ui";
+import { useAuth } from "@/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 

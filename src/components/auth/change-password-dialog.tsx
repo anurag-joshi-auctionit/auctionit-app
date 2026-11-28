@@ -3,7 +3,7 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useNavigate } from "react-router-dom";
 import { ChangePasswordForm } from "@/components/auth/change-password-form";
 

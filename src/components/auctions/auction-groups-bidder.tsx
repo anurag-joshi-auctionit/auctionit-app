@@ -1,5 +1,5 @@
-import { ApiError, useAuth } from "@auctionit/lib";
-import { BidderPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { ApiError, useAuth } from "@/shared";
+import { BidderPortalAuctionMessages } from "@/messages/auctions/messages";
 import {
   Badge,
   Button,
@@ -16,7 +16,7 @@ import {
   formatDate,
   formatTimeOfDay,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {

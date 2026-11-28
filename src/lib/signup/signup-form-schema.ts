@@ -1,4 +1,4 @@
-import { BiddersInfoMessages } from "@auctionit/messages/bidders";
+import { BiddersInfoMessages } from "@/messages/bidders/messages";
 import type { SignupLocationValue } from "@/components/signup/signup-location-select";
 
 export const SIGNUP_STEPS = [

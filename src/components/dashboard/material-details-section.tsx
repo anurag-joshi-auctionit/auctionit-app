@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   Card,
   CardContent,
@@ -23,10 +23,10 @@ import {
   Skeleton,
   type ChartConfig,
   isSelectSearchClear,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
-import { ClientDashboardMessages } from "@auctionit/messages/client-dashboard";
+import { ClientDashboardMessages } from "@/messages/client-dashboard/messages";
 import { MaterialDetailsError } from "@/components/dashboard/material-details-error";
 import { dashboardKeys } from "@/components/dashboard/query-keys";
 import { DashboardSectionBoundary } from "@/components/dashboard/section-boundary";

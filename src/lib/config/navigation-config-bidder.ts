@@ -5,7 +5,7 @@ import {
   Perspective02,
   Wallet04,
 } from "@untitledui/icons";
-import type { NavigationConfig } from "@auctionit/ui";
+import type { NavigationConfig } from "@/components/ui";
 
 export const bidderNavigationConfig: NavigationConfig = {
   main: [

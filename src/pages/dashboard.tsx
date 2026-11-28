@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { can, useAuth } from "@auctionit/lib";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
-import { PageHeader, Skeleton, isSelectSearchClear } from "@auctionit/ui";
+import { can, useAuth } from "@/shared";
+import { BidderAccountMessages } from "@/messages/emd/messages";
+import { PageHeader, Skeleton, isSelectSearchClear } from "@/components/ui";
 import { BidderAccountUnlinkedEmpty } from "@/components/bidder-account-unlinked-empty";
 import {
   EmdSection,

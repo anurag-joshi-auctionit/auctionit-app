@@ -1,4 +1,4 @@
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import { useQuery } from "@tanstack/react-query";
 
 export type RaStageKey = "rfi" | "rfp" | "rfq";

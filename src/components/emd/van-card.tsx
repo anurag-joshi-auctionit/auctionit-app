@@ -1,5 +1,5 @@
-import { EmdUiMessages } from "@auctionit/messages/emd";
-import { Button, Card, CardContent, cn, copyToClipboard, Skeleton } from "@auctionit/ui";
+import { EmdUiMessages } from "@/messages/emd/messages";
+import { Button, Card, CardContent, cn, copyToClipboard, Skeleton } from "@/components/ui";
 import { Check, Copy01 } from "@untitledui/icons";
 import { useEffect, useState } from "react";
 

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AuthValidationMessages } from "@/lib/auth/messages";
+import { AuthValidationMessages } from "@/messages/auth/messages";
 
 export const loginSchema = z.object({
   userLoginName: z

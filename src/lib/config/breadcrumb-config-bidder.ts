@@ -1,4 +1,4 @@
-import type { BreadcrumbConfigItem } from "@auctionit/ui";
+import type { BreadcrumbConfigItem } from "@/components/ui";
 import { fallbackBreadcrumbs } from "@/lib/config/breadcrumb-fallback";
 
 const RA_STAGE_LABELS: Record<string, string> = { rfi: "RFI", rfp: "RFP", rfq: "RFQ" };

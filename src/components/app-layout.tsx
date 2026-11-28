@@ -1,11 +1,11 @@
-import { filterNavigation, hasRole, useAuth } from "@auctionit/lib";
+import { filterNavigation, hasRole, useAuth } from "@/shared";
 import {
   AppHeader,
   AppSidebar,
   PageTransition,
   SidebarInset,
   SidebarProvider,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { Lock01 } from "@untitledui/icons";
 import { useCallback, useMemo, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";

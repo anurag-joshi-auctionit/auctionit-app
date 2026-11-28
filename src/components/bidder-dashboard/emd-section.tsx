@@ -7,7 +7,7 @@ import {
   STATS_CARD_CLASS,
   STATS_STRIP_CLASS,
   cn,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { DashboardSectionHeader } from "@/components/dashboard/section-header";
 import { useMyEmdSummarySuspenseQuery } from "@/lib/emd/queries";
 import type { MyEmdSummary } from "@/lib/emd/types";

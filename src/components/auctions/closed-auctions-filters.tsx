@@ -10,7 +10,7 @@ import {
   SelectSearchTrigger,
   SelectSearchValue,
   isSelectSearchClear,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import {
   ClosedAuctionsDateFilter,
 } from "@/components/auctions/closed-auctions-date-filter";

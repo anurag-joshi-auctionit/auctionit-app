@@ -14,8 +14,8 @@ import {
   RequirePasswordChanged,
   RequirePortalPermission,
   useAuth,
-} from "@auctionit/lib";
-import { Skeleton } from "@auctionit/ui";
+} from "@/shared";
+import { Skeleton } from "@/components/ui";
 import { LoginPage } from "@/pages/login";
 import { SignupPage } from "@/pages/signup";
 import { ChangePasswordPage } from "@/pages/change-password";

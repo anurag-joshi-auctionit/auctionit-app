@@ -4,8 +4,8 @@ import {
   TooltipContent,
   TooltipTrigger,
   cn,
-} from "@auctionit/ui";
-import { LiveTransportMessages } from "@auctionit/messages/auctions";
+} from "@/components/ui";
+import { LiveTransportMessages } from "@/messages/auctions/messages";
 import { useCallback, useState } from "react";
 import {
   LiveLotsPanelBidder,

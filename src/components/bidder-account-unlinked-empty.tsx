@@ -1,5 +1,5 @@
-import { BidderAccountMessages } from "@auctionit/messages/emd";
-import { IllustratedEmpty } from "@auctionit/ui";
+import { BidderAccountMessages } from "@/messages/emd/messages";
+import { IllustratedEmpty } from "@/components/ui";
 
 type BidderAccountUnlinkedEmptyProps = {
   description: string;

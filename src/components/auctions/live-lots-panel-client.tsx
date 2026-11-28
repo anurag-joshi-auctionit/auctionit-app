@@ -1,5 +1,5 @@
-import { useAuth } from "@auctionit/lib";
-import { ClientPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { useAuth } from "@/shared";
+import { ClientPortalAuctionMessages } from "@/messages/auctions/messages";
 import {
   Accordion,
   AccordionContent,
@@ -29,11 +29,11 @@ import {
   SelectSearchMultiTrigger,
   SelectSearchMultiValue,
   Skeleton,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import {
   FILTER_CLEAR,
   isFilterClear,
-} from "@auctionit/ui/lib/filters/constants";
+} from "@/lib/ui/filters/constants";
 import type { ExpandedState, OnChangeFn } from "@tanstack/react-table";
 import { useQuery } from "@tanstack/react-query";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";

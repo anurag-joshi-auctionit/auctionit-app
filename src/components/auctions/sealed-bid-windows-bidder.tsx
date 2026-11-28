@@ -4,7 +4,7 @@ import {
   Card,
   CardContent,
   formatDateTime,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { Link } from "react-router-dom";
 import { useSealedWindowAuctions } from "@/hooks/use-sealed-bids";
 import { auctionDisplayLabel } from "@/lib/portal-display-labels";

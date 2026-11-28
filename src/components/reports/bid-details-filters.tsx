@@ -11,8 +11,8 @@ import {
   SelectSearchTrigger,
   SelectSearchValue,
   isSelectSearchClear,
-} from "@auctionit/ui";
-import { ClientReportsMessages } from "@auctionit/messages/reports";
+} from "@/components/ui";
+import { ClientReportsMessages } from "@/messages/reports/messages";
 import { Download01, Loading02 } from "@untitledui/icons";
 import { ClosedAuctionsDateFilter } from "@/components/auctions/closed-auctions-date-filter";
 import type {

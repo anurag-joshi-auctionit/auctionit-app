@@ -6,7 +6,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useEffect, useState } from "react";
 import { auctionDisplayLabel } from "@/lib/portal-display-labels";
 

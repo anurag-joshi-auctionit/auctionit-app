@@ -1,5 +1,5 @@
-import { AuthzRouteMessages } from "@auctionit/messages/authz";
-import { RouteStatusPage } from "@auctionit/ui";
+import { AuthzRouteMessages } from "@/messages/authz/messages";
+import { RouteStatusPage } from "@/components/ui";
 
 export function ForbiddenPage() {
   return (

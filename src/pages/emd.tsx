@@ -1,4 +1,4 @@
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   BidderAccountMessages,
   EMD_REFUND_STATUS_LABELS,
@@ -9,7 +9,7 @@ import {
   EmdUiMessages,
   EmdValidationMessages,
   type EmdRefundStatus,
-} from "@auctionit/messages/emd";
+} from "@/messages/emd/messages";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -53,8 +53,8 @@ import {
   UnderlineTabsContent,
   UnderlineTabsList,
   UnderlineTabsTrigger,
-} from "@auctionit/ui";
-import { Tag } from "@auctionit/ui/components/ui/tag";
+} from "@/components/ui";
+import { Tag } from "@/components/ui/tag";
 import { Check, Copy01, Plus, SlashOctagon } from "@untitledui/icons";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";

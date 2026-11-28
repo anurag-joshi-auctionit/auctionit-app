@@ -1,12 +1,12 @@
-import { bidStepLabel } from "@auctionit/lib/bid-increment-vs-price";
-import { ClientPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { bidStepLabel } from "@/shared/bid-increment-vs-price";
+import { ClientPortalAuctionMessages } from "@/messages/auctions/messages";
 import {
   Button,
   formatCurrency,
   formatTimeOfDay,
   ListDataTable,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { InfoCircle } from "@untitledui/icons";
 import type { ExpandedState, OnChangeFn } from "@tanstack/react-table";
 import { useCallback, useMemo, useState } from "react";

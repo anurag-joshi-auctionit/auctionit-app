@@ -1,5 +1,5 @@
-import { Button } from "@auctionit/ui";
-import { BidderPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { Button } from "@/components/ui";
+import { BidderPortalAuctionMessages } from "@/messages/auctions/messages";
 import { AuctionGroupsBidder } from "@/components/auctions/auction-groups-bidder";
 import { DashboardSectionHeader } from "@/components/dashboard/section-header";
 

@@ -1,12 +1,12 @@
-import { useAuth } from "@auctionit/lib";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
+import { useAuth } from "@/shared";
+import { BidderAccountMessages } from "@/messages/emd/messages";
 import {
   formatCurrency,
   HammerIcon,
   IllustratedEmpty,
   ListDataTable,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMemo } from "react";
 import {
   bidderLotSearchFilter,

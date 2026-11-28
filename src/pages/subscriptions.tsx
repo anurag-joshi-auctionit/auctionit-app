@@ -1,7 +1,7 @@
-import { useAuth } from "@auctionit/lib";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
-import { PortalEntityDisplayMessages } from "@auctionit/messages/auctions";
-import { BidderSubscriptionInvoiceStatusLabels } from "@auctionit/messages/subscriptions";
+import { useAuth } from "@/shared";
+import { BidderAccountMessages } from "@/messages/emd/messages";
+import { PortalEntityDisplayMessages } from "@/messages/auctions/messages";
+import { BidderSubscriptionInvoiceStatusLabels } from "@/messages/subscriptions/messages";
 import {
   Badge,
   Button,
@@ -12,7 +12,7 @@ import {
   ListDataTable,
   PageHeader,
   Skeleton,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import type { PaginationState, SortingState } from "@tanstack/react-table";
 import { useCallback, useMemo, useState } from "react";

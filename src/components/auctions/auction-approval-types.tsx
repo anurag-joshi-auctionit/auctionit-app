@@ -1,4 +1,4 @@
-import { Label } from "@auctionit/ui";
+import { Label } from "@/components/ui";
 import type { ReactNode } from "react";
 import type { PortalAuction } from "@/components/auctions/auction-groups-client";
 

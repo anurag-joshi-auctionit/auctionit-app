@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { useAuth } from "@auctionit/lib";
-import { ClientDashboardMessages } from "@auctionit/messages/client-dashboard";
-import { IllustratedEmpty, formatDateParam } from "@auctionit/ui";
+import { useAuth } from "@/shared";
+import { ClientDashboardMessages } from "@/messages/client-dashboard/messages";
+import { IllustratedEmpty, formatDateParam } from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { DashboardFilters } from "@/components/dashboard/dashboard-filters";
 import { dashboardKeys } from "@/components/dashboard/query-keys";

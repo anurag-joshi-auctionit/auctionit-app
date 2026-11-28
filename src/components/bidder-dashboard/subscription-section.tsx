@@ -1,5 +1,5 @@
-import { useAuth } from "@auctionit/lib";
-import { Badge, Button, formatDate, Skeleton } from "@auctionit/ui";
+import { useAuth } from "@/shared";
+import { Badge, Button, formatDate, Skeleton } from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { DashboardSectionHeader } from "@/components/dashboard/section-header";
 import { SubscriptionsPayActions } from "@/components/subscriptions-pay-card";

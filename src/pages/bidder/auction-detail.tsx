@@ -1,6 +1,6 @@
-import { useAuth } from "@auctionit/lib";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
-import { Badge, Button, Card, CardContent, DataPanelError, Skeleton } from "@auctionit/ui";
+import { useAuth } from "@/shared";
+import { BidderAccountMessages } from "@/messages/emd/messages";
+import { Badge, Button, Card, CardContent, DataPanelError, Skeleton } from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { AuctionDetailHeader } from "@/components/auctions/auction-detail-header";

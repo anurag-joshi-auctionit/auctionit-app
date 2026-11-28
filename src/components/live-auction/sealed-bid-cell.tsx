@@ -1,4 +1,4 @@
-import { Button, HammerIcon, InputCurrency, Spinner } from "@auctionit/ui";
+import { Button, HammerIcon, InputCurrency, Spinner } from "@/components/ui";
 import { useState } from "react";
 
 export type SealedBidCellProps = {

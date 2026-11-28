@@ -1,1 +1,1 @@
-export * from "@auctionit/lib/live-auction";
+export * from "@/shared/live-auction";

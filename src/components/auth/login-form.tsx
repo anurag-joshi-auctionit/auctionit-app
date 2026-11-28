@@ -4,7 +4,7 @@ import {
   useAuth,
   WrongRoleError,
   type OtpChallenge,
-} from "@auctionit/lib";
+} from "@/shared";
 import {
   Button,
   Form,
@@ -16,14 +16,14 @@ import {
   Input,
   InputPassword,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 import { OtpForm } from "@/components/auth/otp-form";
-import { AuthErrorMessages, AuthSuccessMessages } from "@/lib/auth/messages";
+import { AuthErrorMessages, AuthSuccessMessages } from "@/messages/auth/messages";
 import { loginSchema, type LoginFormData } from "@/lib/auth/schemas";
 import { Loading01, User01 } from "@untitledui/icons";
 

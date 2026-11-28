@@ -1,6 +1,6 @@
-import { useAuth } from "@auctionit/lib";
-import { formatDateTimeMicroseconds } from "@auctionit/lib/date";
-import { ClientPortalAuctionMessages } from "@auctionit/messages/auctions";
+import { useAuth } from "@/shared";
+import { formatDateTimeMicroseconds } from "@/shared/date";
+import { ClientPortalAuctionMessages } from "@/messages/auctions/messages";
 import {
   Badge,
   Button,
@@ -15,7 +15,7 @@ import {
   Skeleton,
   Spinner,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { XClose } from "@untitledui/icons";
 import { useMemo, type ReactNode } from "react";

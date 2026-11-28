@@ -1,9 +1,9 @@
-import { useAuth } from "@auctionit/lib";
-import { sealedBidAmountError } from "@auctionit/lib/live-bid-bounds";
+import { useAuth } from "@/shared";
+import { sealedBidAmountError } from "@/shared/live-bid-bounds";
 import {
   BidderPortalAuctionMessages,
   LiveBidMessages,
-} from "@auctionit/messages/auctions";
+} from "@/messages/auctions/messages";
 import {
   Accordion,
   AccordionContent,
@@ -16,7 +16,7 @@ import {
   PageHeader,
   Skeleton,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ExpandedState, OnChangeFn } from "@tanstack/react-table";
 import { useCallback, useEffect, useMemo, useState } from "react";

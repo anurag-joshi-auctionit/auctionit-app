@@ -11,7 +11,7 @@ import {
   SelectSearchMultiList,
   SelectSearchMultiTrigger,
   SelectSearchMultiValue,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMemo, useState } from "react";
 import { RaStageWindowsBidder } from "@/components/auctions/ra-stage-windows-bidder";
 import { useRaStageWindows } from "@/hooks/use-ra-stage-windows";

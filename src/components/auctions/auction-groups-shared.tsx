@@ -3,7 +3,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useState, type ReactNode } from "react";
 
 export type AuctionClientGroup<T> = {

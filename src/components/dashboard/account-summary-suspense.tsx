@@ -1,4 +1,4 @@
-import { Skeleton, STATS_CARD_CLASS, STATS_STRIP_CLASS } from "@auctionit/ui";
+import { Skeleton, STATS_CARD_CLASS, STATS_STRIP_CLASS } from "@/components/ui";
 
 export function AccountSummarySuspense() {
   return (

@@ -1,10 +1,10 @@
-import { ApiError, useAuth } from "@auctionit/lib";
+import { ApiError, useAuth } from "@/shared";
 import {
   BidderRaStagesErrorMessages,
   BidderRaStagesSuccessMessages,
-} from "@auctionit/messages/bidder-ra-stages";
+} from "@/messages/bidder-ra-stages/messages";
 
-import { toast } from "@auctionit/ui";
+import { toast } from "@/components/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { MyRaStageDetail, MyRaStageInvitation, RaStageAnswerDraft, RaStageKey } from "./types";
 

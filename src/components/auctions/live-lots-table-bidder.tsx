@@ -1,4 +1,4 @@
-import { ListDataTable } from "@auctionit/ui";
+import { ListDataTable } from "@/components/ui";
 import type { ExpandedState, OnChangeFn, Row } from "@tanstack/react-table";
 import type { ReactNode } from "react";
 import type { MergedLot } from "@/lib/use-live-auction";

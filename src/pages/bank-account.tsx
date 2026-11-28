@@ -1,6 +1,6 @@
-import { useAuth } from "@auctionit/lib";
-import { BiddersErrorMessages } from "@auctionit/messages/bidders";
-import { BidderAccountMessages } from "@auctionit/messages/emd";
+import { useAuth } from "@/shared";
+import { BiddersErrorMessages } from "@/messages/bidders/messages";
+import { BidderAccountMessages } from "@/messages/emd/messages";
 import {
   Badge,
   Button,
@@ -9,7 +9,7 @@ import {
   IllustratedEmpty,
   PageHeader,
   Skeleton,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { BankAccountUpdateEditor } from "@/components/bank-account/bank-account-update-editor";

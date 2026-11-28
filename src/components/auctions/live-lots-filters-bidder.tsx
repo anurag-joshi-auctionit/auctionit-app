@@ -10,7 +10,7 @@ import {
   SelectSearchMultiList,
   SelectSearchMultiTrigger,
   SelectSearchMultiValue,
-} from "@auctionit/ui";
+} from "@/components/ui";
 
 export type SortKey = "lot" | "price" | "nobid" | "participated";
 

@@ -1,4 +1,4 @@
-import type { BreadcrumbConfigItem } from "@auctionit/ui";
+import type { BreadcrumbConfigItem } from "@/components/ui";
 import { fallbackBreadcrumbs } from "@/lib/config/breadcrumb-fallback";
 
 const breadcrumbMap: Record<string, BreadcrumbConfigItem[]> = {

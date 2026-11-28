@@ -1,4 +1,4 @@
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import {
   InputTags,
   InputTagsCommand,
@@ -6,7 +6,7 @@ import {
   InputTagsEmpty,
   InputTagsList,
   InputTagsTrigger,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 

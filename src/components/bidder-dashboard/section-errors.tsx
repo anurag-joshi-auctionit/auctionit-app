@@ -1,6 +1,6 @@
-import { Button } from "@auctionit/ui";
+import { Button } from "@/components/ui";
 import type { FallbackProps } from "react-error-boundary";
-import { BidderDashboardMessages } from "@auctionit/messages/bidder-dashboard";
+import { BidderDashboardMessages } from "@/messages/bidder-dashboard/messages";
 
 export function BidderDashboardSectionError({
   title,

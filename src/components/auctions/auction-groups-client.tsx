@@ -13,9 +13,9 @@ import {
   TableRow,
   formatDate,
   formatTimeOfDay,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
-import { useAuth } from "@auctionit/lib";
+import { useAuth } from "@/shared";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useClosedAuctionDateRange } from "@/components/auctions/closed-auctions-date-filter";
 import { ClosedAuctionsFilters } from "@/components/auctions/closed-auctions-filters";

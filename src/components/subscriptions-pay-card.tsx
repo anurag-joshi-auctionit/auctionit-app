@@ -1,5 +1,5 @@
-import { ApiError, useAuth } from "@auctionit/lib";
-import { BidderSubscriptionMessages } from "@auctionit/messages/subscriptions";
+import { ApiError, useAuth } from "@/shared";
+import { BidderSubscriptionMessages } from "@/messages/subscriptions/messages";
 import {
   Button,
   formatCurrency,
@@ -10,7 +10,7 @@ import {
   SelectValue,
   Skeleton,
   toast,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loading02, Send01 } from "@untitledui/icons";
 import { useEffect, useRef, useState } from "react";

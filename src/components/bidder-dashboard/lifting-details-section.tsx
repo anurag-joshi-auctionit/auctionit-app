@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import { useAuth } from "@auctionit/lib";
-import { BidderDashboardMessages } from "@auctionit/messages/bidder-dashboard";
+import { useAuth } from "@/shared";
+import { BidderDashboardMessages } from "@/messages/bidder-dashboard/messages";
 import {
   HelpText,
   ListDataTable,
   formatCurrencyIndian,
   type ColumnDef,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { bidderDashboardKeys } from "@/components/bidder-dashboard/query-keys";
 import {

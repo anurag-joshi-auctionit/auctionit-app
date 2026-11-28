@@ -5,8 +5,8 @@ import {
   formatCurrency,
   HammerIcon,
   type ColumnDef,
-} from "@auctionit/ui";
-import { LiveBidMessages } from "@auctionit/messages";
+} from "@/components/ui";
+import { LiveBidMessages } from "@/messages";
 import { Heart, InfoCircle } from "@untitledui/icons";
 import { useMemo, useRef } from "react";
 import type { MergedLot } from "@/lib/use-live-auction";

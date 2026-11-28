@@ -1,4 +1,4 @@
-import { BidderRaStagesStatusMessages } from "@auctionit/messages/bidder-ra-stages";
+import { BidderRaStagesStatusMessages } from "@/messages/bidder-ra-stages/messages";
 import {
   Badge,
   Button,
@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
   formatDateTime,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useNavigate } from "react-router-dom";
 import { type RaStageKey, type RaStageWindow } from "@/hooks/use-ra-stage-windows";
 import { auctionDisplayLabel } from "@/lib/portal-display-labels";

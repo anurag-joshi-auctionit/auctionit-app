@@ -2,9 +2,9 @@ import { useState } from "react";
 import {
   DATE_RANGE_PRESET,
   DateRangePicker,
-} from "@auctionit/ui/components/ui/date-range";
-import { formatDateParam } from "@auctionit/ui";
-import { getPresetRange } from "@auctionit/ui/lib/utils/date";
+} from "@/components/ui/date-range";
+import { formatDateParam } from "@/components/ui";
+import { getPresetRange } from "@/lib/ui/utils/date";
 
 type DateRange = { from?: Date; to?: Date };
 

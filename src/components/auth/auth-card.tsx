@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
   cn,
-} from "@auctionit/ui";
+} from "@/components/ui";
 
 type AuthCardProps = {
   title: string;

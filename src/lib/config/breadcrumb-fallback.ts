@@ -1,4 +1,4 @@
-import type { BreadcrumbConfigItem } from "@auctionit/ui";
+import type { BreadcrumbConfigItem } from "@/components/ui";
 
 /** Title-case unknown path segments when a role map has no explicit entry. */
 export function fallbackBreadcrumbs(

@@ -1,6 +1,6 @@
-import { ApiError, useAuth } from "@auctionit/lib";
-import { EmdSuccessMessages } from "@auctionit/messages/emd";
-import { toast } from "@auctionit/ui";
+import { ApiError, useAuth } from "@/shared";
+import { EmdSuccessMessages } from "@/messages/emd/messages";
+import { toast } from "@/components/ui";
 import {
   keepPreviousData,
   useMutation,

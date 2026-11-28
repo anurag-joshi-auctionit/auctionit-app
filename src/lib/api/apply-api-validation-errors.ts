@@ -1,4 +1,4 @@
-import { ApiError } from "@auctionit/lib";
+import { ApiError } from "@/shared";
 import type {
   FieldErrors,
   FieldPath,

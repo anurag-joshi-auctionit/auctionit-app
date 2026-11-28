@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useAuth } from "@auctionit/lib";
-import { ClientDashboardMessages } from "@auctionit/messages/client-dashboard";
+import { useAuth } from "@/shared";
+import { ClientDashboardMessages } from "@/messages/client-dashboard/messages";
 import {
   IllustratedEmpty,
   PageHeader,
   isSelectSearchClear,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { AccountSummaryError } from "@/components/dashboard/account-summary-error";
 import { AccountSummarySection } from "@/components/dashboard/account-summary-section";
 import { AccountSummarySuspense } from "@/components/dashboard/account-summary-suspense";

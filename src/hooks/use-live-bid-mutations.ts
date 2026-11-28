@@ -1,7 +1,7 @@
-import { useAuth } from "@auctionit/lib";
-import { LiveBidMessages } from "@auctionit/messages";
-import { BidderPortalAuctionMessages } from "@auctionit/messages/auctions";
-import { toast } from "@auctionit/ui";
+import { useAuth } from "@/shared";
+import { LiveBidMessages } from "@/messages";
+import { BidderPortalAuctionMessages } from "@/messages/auctions/messages";
+import { toast } from "@/components/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AcceptTncTarget } from "@/components/live-auction/accept-tnc-dialog";

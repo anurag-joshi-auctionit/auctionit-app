@@ -5,7 +5,7 @@ import type {
   EmdSettlementJobStatus,
   EmdTxnType,
   EmdType,
-} from "@auctionit/messages/emd";
+} from "@/messages/emd/messages";
 
 export type EmdPage<T> = {
   items: T[];

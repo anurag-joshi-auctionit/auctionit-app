@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { downloadAuthenticatedBlob, useAuth } from "@auctionit/lib";
-import { ClientReportsMessages } from "@auctionit/messages/reports";
+import { downloadAuthenticatedBlob, useAuth } from "@/shared";
+import { ClientReportsMessages } from "@/messages/reports/messages";
 import {
   DataPanelError,
   IllustratedEmpty,
   PageHeader,
   Skeleton,
   formatDateParam,
-} from "@auctionit/ui";
+} from "@/components/ui";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { BidDetailsFilters } from "@/components/reports/bid-details-filters";
