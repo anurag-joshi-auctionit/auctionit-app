@@ -109,7 +109,7 @@ export function OtpForm({
 
   return (
     <Form {...form}>
-      <form onSubmit={onSubmit} className="space-y-4">
+      <form noValidate onSubmit={onSubmit} className="space-y-4">
         <p className="text-muted-foreground text-center text-sm">
           We sent a 6-digit code to your {channelLabel}{" "}
           <span className="text-foreground font-medium lowercase">

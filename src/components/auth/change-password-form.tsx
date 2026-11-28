@@ -96,7 +96,7 @@ export function ChangePasswordForm({
 
   return (
     <Form {...form}>
-      <form onSubmit={onSubmit} className="space-y-4">
+      <form noValidate onSubmit={onSubmit} className="space-y-4">
         {forced || usingToken ? (
           <p className="text-muted-foreground text-center text-sm">
             {usingToken

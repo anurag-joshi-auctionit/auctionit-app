@@ -438,7 +438,7 @@ export function SignupPage() {
     <AuthLayout>
       <AuthCard title="Bidder Registration" className="max-w-2xl">
         <Form {...form}>
-          <form onSubmit={onSubmit} className="space-y-8">
+          <form noValidate onSubmit={onSubmit} className="space-y-8">
             {SIGNUP_STEPS.map((s, i) => (
               <section
                 key={s.key}

@@ -193,7 +193,7 @@ export function ForgotPasswordForm({
 
   return (
     <Form {...identifyForm}>
-      <form onSubmit={onVerifyOtp} className="space-y-4">
+      <form noValidate onSubmit={onVerifyOtp} className="space-y-4">
         <FormField
           control={identifyForm.control}
           name="userLoginName"

@@ -38,7 +38,7 @@ export function FormSheet({
           "flex w-full flex-col rounded-none sm:max-w-[480px]"
         }
       >
-        <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
+        <form noValidate onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">
           <SheetHeader className="border-border items-center border-b">
             <SheetTitle>{title}</SheetTitle>
             {headerActions ?? (
