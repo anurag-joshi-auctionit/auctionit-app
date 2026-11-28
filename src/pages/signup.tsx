@@ -22,6 +22,7 @@ import {
 import { CheckCircle, Loading02, User01, XCircle } from "@untitledui/icons";
 import { useRef, useState } from "react";
 import { useForm, type UseFormReturn } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Navigate, useNavigate } from "react-router-dom";
 import { AuthCard } from "@/components/auth/auth-card";
 import { AuthLayout } from "@/components/auth/auth-layout";
@@ -36,10 +37,27 @@ import { useClearFieldErrorOnChange } from "@/lib/forms/use-clear-field-error-on
 import {
   emptySignupFormValues,
   SIGNUP_STEPS,
+  signupSchema,
   signupStepIndexForField,
   toSignupRequestBody,
   type SignupFormValues,
+  type SignupSubmitValues,
 } from "@/lib/signup/signup-form-schema";
+import {
+  applyFormApiErrors,
+  getValidationErrorBody,
+} from "@/lib/api/apply-api-validation-errors";
+
+/**
+ * The form registers a composite `location` field; the API speaks
+ * `locationId`. This is the only place the two shapes disagree, and
+ * form-field-coverage.test.ts asserts every other server path resolves
+ * directly.
+ */
+const SIGNUP_PATH_MAP = { locationId: "location" } as const;
+
+/** The form type, with the schema owning both ends. */
+type SignupForm = UseFormReturn<SignupFormValues, unknown, SignupSubmitValues>;
 
 type SignupErrorBody = {
   error?: string;
@@ -52,35 +70,10 @@ type UsernameAvailabilityFeedback = {
   message: string;
 };
 
-function applySignupFieldErrors(
-  form: UseFormReturn<SignupFormValues>,
-  fieldErrors: Record<string, string[]>,
-): number {
-  let firstStep: number | null = null;
-  for (const [apiPath, messages] of Object.entries(fieldErrors)) {
-    const message = messages?.[0];
-    if (!message) continue;
-    const formPath = apiPath === "locationId" ? "location" : apiPath;
-    const step = signupStepIndexForField(formPath);
-    if (firstStep === null || step < firstStep) firstStep = step;
-    if (formPath === "location") {
-      form.setError("location", { type: "server", message });
-      continue;
-    }
-    if (formPath in form.getValues()) {
-      form.setError(formPath as keyof SignupFormValues, {
-        type: "server",
-        message,
-      });
-    }
-  }
-  return firstStep ?? 0;
-}
-
 function CompanyStepFields({
   form,
 }: {
-  form: UseFormReturn<SignupFormValues>;
+  form: SignupForm;
 }) {
   return (
     <div className="space-y-4">
@@ -204,7 +197,7 @@ function UserStepFields({
   onCheckUsername,
   onUsernameChange,
 }: {
-  form: UseFormReturn<SignupFormValues>;
+  form: SignupForm;
   checkingUsername: boolean;
   pending: boolean;
   usernameAvailability: UsernameAvailabilityFeedback | null;
@@ -324,7 +317,8 @@ export function SignupPage() {
     useState<UsernameAvailabilityFeedback | null>(null);
   const stepRefs = useRef<(HTMLElement | null)[]>([]);
 
-  const form = useForm<SignupFormValues>({
+  const form = useForm<SignupFormValues, unknown, SignupSubmitValues>({
+    resolver: zodResolver(signupSchema),
     defaultValues: emptySignupFormValues(),
     mode: "onSubmit",
     reValidateMode: "onSubmit",
@@ -384,11 +378,23 @@ export function SignupPage() {
     } catch (err) {
       if (err instanceof ApiError) {
         const body = err.body as SignupErrorBody | null;
-        if (body?.fieldErrors && Object.keys(body.fieldErrors).length > 0) {
-          if (body.fieldErrors.userLoginName?.[0]) {
+        const validation = getValidationErrorBody(err);
+        if (validation?.fieldErrors && Object.keys(validation.fieldErrors).length > 0) {
+          if (validation.fieldErrors.userLoginName?.[0]) {
+            // a server-confirmed clash outranks whatever the hint last said
             setUsernameAvailability(null);
           }
-          const errorStep = applySignupFieldErrors(form, body.fieldErrors);
+          applyFormApiErrors(form, err, {
+            pathMap: SIGNUP_PATH_MAP,
+            fallbackMessage: BiddersErrorMessages.FAILED_TO_REGISTER,
+          });
+          const errorStep = Math.min(
+            ...Object.keys(validation.fieldErrors).map((apiPath) =>
+              signupStepIndexForField(
+                SIGNUP_PATH_MAP[apiPath as keyof typeof SIGNUP_PATH_MAP] ?? apiPath,
+              ),
+            ),
+          );
           requestAnimationFrame(() => {
             stepRefs.current[errorStep]?.scrollIntoView({
               behavior: "smooth",
