@@ -6,7 +6,7 @@ import { cn } from "@/lib/ui/utils";
 import {
   formatDatetimeLocalParam,
   parseDateParam,
-} from "@/lib/ui/utils/date";
+} from "@/shared/date";
 import { Button } from "./button";
 import { Calendar } from "./calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";

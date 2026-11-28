@@ -3,7 +3,7 @@ import { format, setHours, setMinutes, setSeconds } from "date-fns";
 import { Clock, XClose } from "@untitledui/icons";
 
 import { cn } from "@/lib/ui/utils";
-import { parseTypedTime } from "@/lib/ui/utils/date";
+import { parseTypedTime } from "@/shared/date";
 import { Button } from "./button";
 import {
   InputGroup,

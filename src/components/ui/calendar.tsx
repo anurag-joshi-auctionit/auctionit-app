@@ -13,7 +13,7 @@ import {
 } from "react-day-picker";
 
 import { cn } from "@/lib/ui/utils";
-import { formatDate } from "@/lib/ui/utils/date";
+import { formatDate } from "@/shared/date";
 import { Button, buttonVariants } from "./button";
 
 function Calendar({

@@ -20,7 +20,7 @@ import {
   getPresetRange,
   isClearDatePreset,
   type DateRangePreset,
-} from "@/lib/ui/utils/date";
+} from "@/shared/date";
 import { cn } from "@/lib/ui/utils";
 
 export {

@@ -3,7 +3,7 @@ import { format } from "date-fns";
 import { Calendar as CalendarIcon, XClose } from "@untitledui/icons";
 
 import { cn } from "@/lib/ui/utils";
-import { formatDateParam, parseDateParam } from "@/lib/ui/utils/date";
+import { formatDateParam, parseDateParam } from "@/shared/date";
 import { Button } from "./button";
 import { Calendar } from "./calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";

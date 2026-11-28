@@ -6,38 +6,13 @@ export {
   STATS_CARD_COMPACT_CLASS,
   STATS_STRIP_CLASS,
 } from "@/lib/ui/stats-layout";
-export {
-  dateInputToIso,
-  datetimeLocalToIso,
-  formatDate,
-  formatDateParam,
-  formatDateTime,
-  formatDateTimeMilliseconds,
-  formatDateTimeMicroseconds,
-  formatDateTimeSeconds,
-  formatDatetimeLocalParam,
-  formatIstWallNow,
-  formatUtcNow,
-  formatMonthYearShort,
-  formatTimeOfDay,
-  IST_TIME_ZONE,
-  fromIstWallClock,
-  isoToDateInput,
-  isoToDatetimeLocalInput,
-  normalizeTimeOfDay,
-  parseDateParam,
-  parseUtcDateTime,
-  timeOfDayToDate,
-} from "@/lib/ui/utils/date";
-export {
-  DISPLAY_CURRENCY,
-  formatCurrency,
-  formatCurrencyAccounting,
-  formatCurrencyCrore,
-  formatCurrencyIndian,
-  getCurrencySymbol,
-  type FormatCurrencyOptions,
-} from "@/lib/ui/utils/currency";
+// Re-exported wholesale, deliberately. This was a hand-maintained name list
+// pointing at ANOTHER hand-maintained name list in `@/lib/ui/utils/date`, and
+// both had already drifted: `formatNarrationDate`, `istDateOnly` and
+// `last30IstDateRange` existed in `@/shared/date` but were unreachable through
+// the barrel. One star export cannot drift.
+export * from "@/shared/date";
+export * from "@/shared/currency";
 export { useIsMobile } from "@/hooks/use-mobile";
 
 export * from "@/components/ui/accordion";

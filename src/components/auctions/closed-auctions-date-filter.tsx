@@ -4,7 +4,7 @@ import {
   DateRangePicker,
 } from "@/components/ui/date-range";
 import { formatDateParam } from "@/components/ui";
-import { getPresetRange } from "@/lib/ui/utils/date";
+import { getPresetRange } from "@/shared/date";
 
 type DateRange = { from?: Date; to?: Date };
 

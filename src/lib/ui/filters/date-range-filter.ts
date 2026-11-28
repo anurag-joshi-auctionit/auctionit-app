@@ -1,5 +1,5 @@
 import type { DateRange } from "react-day-picker";
-import { formatDateParam, parseUtcDateTime } from "../utils/date";
+import { formatDateParam, parseUtcDateTime } from "@/shared/date";
 
 export const BIDDER_DATE_FILTER_FIELDS = [
   "createdAt",

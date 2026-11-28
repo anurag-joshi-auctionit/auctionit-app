@@ -7,7 +7,7 @@ import {
   InputGroupText,
 } from "./input-group";
 import { cn } from "@/lib/ui/utils";
-import { getCurrencySymbol } from "@/lib/ui/utils/currency";
+import { getCurrencySymbol } from "@/shared/currency";
 
 function isValidCurrencyText(
   value: string,
