@@ -10,6 +10,10 @@ import { Button } from "./button";
  *   - `cn` comes from @/lib/ui/utils; Slot from @radix-ui/react-slot (the
  *     unified `radix-ui` package is not installed here), so `<Slot>` not
  *     `<Slot.Root>`.
+ *   - bg-card/text-card-foreground dropped for bg-transparent, so the card
+ *     takes the surface it is placed on. --card and --background are the same
+ *     value in this theme, so bg-card made the card match the sheet rather than
+ *     the lighter panel it sits inside, reading as a hole.
  *   - Corner radii dropped from rounded-2xl/xl/lg to rounded-md/sm/sm. Upstream
  *     is styled for chat bubbles; every control in this app is rounded-md, and
  *     the theme defines no --radius-2xl, so rounded-2xl would fall through to
@@ -23,7 +27,7 @@ import { Button } from "./button";
  */
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-md border bg-card text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/30 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-md border bg-transparent transition-colors focus-within:ring-1 focus-within:ring-ring/30 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {
