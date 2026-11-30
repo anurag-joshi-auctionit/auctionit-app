@@ -82,10 +82,14 @@ function DocLinkCell({ href }: { href: string | null }) {
     return <span className="text-muted-foreground text-sm">—</span>;
   }
   return (
-    <Button variant="link" asChild className="h-auto p-0">
-      <a href={href} target="_blank" rel="noreferrer">
-        View
-      </a>
+    <Button
+      variant="link"
+      className="h-auto p-0"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+    >
+      View
     </Button>
   );
 }

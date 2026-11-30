@@ -5,7 +5,6 @@ import {
   CardContent,
   formatDateTime,
 } from "@/components/ui";
-import { Link } from "react-router-dom";
 import { useSealedWindowAuctions } from "@/hooks/use-sealed-bids";
 import { auctionDisplayLabel } from "@/lib/portal-display-labels";
 
@@ -46,8 +45,11 @@ export function SealedBidWindowsBidder() {
                   {formatDateTime(a.windowEndsAt)}
                 </div>
               </div>
-              <Button asChild size="sm">
-                <Link to={`/auctions/sealed/${a.id}`}>Place Sealed-bids</Link>
+              <Button
+                size="sm"
+                to={`/auctions/sealed/${a.id}`}
+              >
+                Place Sealed-bids
               </Button>
             </li>
           ))}

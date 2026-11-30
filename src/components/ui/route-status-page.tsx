@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Button } from "./button";
 import { IllustratedEmpty } from "./illustrated-empty";
 import { cn } from "@/lib/ui/utils";
@@ -30,9 +29,7 @@ export function RouteStatusPage({
       description={description}
       className={cn("min-h-[min(28rem,calc(100vh-8rem))] sm:mt-8", className)}
     >
-      <Button asChild>
-        <Link to={homeHref}>{homeLabel}</Link>
-      </Button>
+      <Button to={homeHref}>{homeLabel}</Button>
     </IllustratedEmpty>
   );
 }
