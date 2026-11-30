@@ -9,6 +9,12 @@ export const BidderRaStagesValidationMessages = {
   ALL_REQUIRED_QUESTIONS_MUST_BE_ANSWERED: "Please answer all required questions.",
   FILE_TOO_LARGE: "File exceeds the maximum allowed size.",
   FILE_TYPE_NOT_ALLOWED: "This file type is not allowed for this question.",
+  /** Shown against the field as soon as an oversized file is picked. */
+  FILE_TOO_LARGE_DETAIL: (sizeMb: string, limitMb: number) =>
+    `This file is ${sizeMb} MB: the limit is ${limitMb} MB`,
+  FILE_TYPE_NOT_ALLOWED_DETAIL: (types: string) =>
+    `This file type is not allowed. Accepted: ${types}`,
+  FILE_EMPTY: "This file is empty.",
 } as const;
 
 export const BidderRaStagesSuccessMessages = {

@@ -18,6 +18,7 @@ import { Edit05, Loading01, Save01 } from "@untitledui/icons";
 import React, { useMemo, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { QuestionAnswerField } from "@/components/ra-stages/question-answer-field";
+import { SubmittedAnswer } from "@/components/ra-stages/submitted-answer";
 import {
   useMyRaStageQuery,
   useSaveDraftRaStageResponseMutation,
@@ -25,8 +26,10 @@ import {
 } from "@/lib/ra-stages/queries";
 import {
   RA_STAGE_FULL_LABELS,
+  isFileAnswer,
   type RaStageAnswerDraft,
   type RaStageAnswerType,
+  type RaStageFileAnswer,
   type RaStageKey,
   type RfqLot,
 } from "@/lib/ra-stages/types";
@@ -231,6 +234,7 @@ export function RaStageResponsePageBidder() {
 
   const [answers, setAnswers] = useState<RaStageAnswerDraft>({});
   const [files, setFiles] = useState<Record<string, File | null>>({});
+  const [fileErrors, setFileErrors] = useState<Record<string, string | null>>({});
   const [lotQuotes, setLotQuotes] = useState<Record<number, string>>({});
   const [hydrated, setHydrated] = useState(false);
 
@@ -239,7 +243,10 @@ export function RaStageResponsePageBidder() {
   if (detail && !hydrated) {
     const initial: RaStageAnswerDraft = {};
     for (const [questionId, value] of Object.entries(detail.answers)) {
-      if (value != null) initial[questionId] = value;
+      // File answers stay on `detail`; the draft state carries text only.
+      if (value != null && !isFileAnswer(value)) {
+        initial[questionId] = value as string | string[];
+      }
     }
     setAnswers(initial);
 
@@ -289,6 +296,9 @@ export function RaStageResponsePageBidder() {
   };
 
   const isBusy = submitMutation.isPending || draftMutation.isPending;
+  // An invalid pick is never held in state, so saving with one would silently
+  // drop it — block both actions until the bidder resolves it.
+  const hasFileError = Object.values(fileErrors).some((message) => message != null);
 
   const handleCopyFromRfi = () => {
     if (!rfiDetail || !detail) return;
@@ -300,7 +310,7 @@ export function RaStageResponsePageBidder() {
     setAnswers((prev) => {
       const copied: RaStageAnswerDraft = { ...prev };
       for (const [qId, val] of Object.entries(rfiDetail.answers)) {
-        if (!fileUploadQuestionIds.has(qId) && val != null) {
+        if (!fileUploadQuestionIds.has(qId) && val != null && !isFileAnswer(val)) {
           copied[qId] = val as string | string[];
         }
       }
@@ -318,7 +328,7 @@ export function RaStageResponsePageBidder() {
           detail.responseStatus !== "submitted" &&
           detail.stageStatus === "published" ? (
             <div className="flex flex-wrap gap-3">
-              <Button onClick={handleSaveDraft} disabled={isBusy}>
+              <Button onClick={handleSaveDraft} disabled={isBusy || hasFileError}>
                 {draftMutation.isPending ? (
                   <Loading01 className="size-4 animate-spin" />
                 ) : (
@@ -326,7 +336,7 @@ export function RaStageResponsePageBidder() {
                 )}
                 Save Draft
               </Button>
-              <Button onClick={handleSubmit} disabled={isBusy}>
+              <Button onClick={handleSubmit} disabled={isBusy || hasFileError}>
                 {submitMutation.isPending ? (
                   <Loading01 className="size-4 animate-spin" />
                 ) : (
@@ -484,11 +494,7 @@ export function RaStageResponsePageBidder() {
                           <Badge color="yellow">Required</Badge>
                         ) : null}
                       </div>
-                      <p className="text-muted-foreground pl-5 text-sm">
-                        {Array.isArray(detail.answers[q.id])
-                          ? (detail.answers[q.id] as string[]).join(", ")
-                          : ((detail.answers[q.id] as string | null) ?? "—")}
-                      </p>
+                      <SubmittedAnswer value={detail.answers[q.id] ?? null} />
                     </div>
                   ))}
                 </div>
@@ -518,6 +524,15 @@ export function RaStageResponsePageBidder() {
                           file={files[q.id] ?? null}
                           onFileChange={(file) =>
                             setFiles((prev) => ({ ...prev, [q.id]: file }))
+                          }
+                          existingFiles={
+                            isFileAnswer(detail.answers[q.id])
+                              ? (detail.answers[q.id] as RaStageFileAnswer[])
+                              : undefined
+                          }
+                          error={fileErrors[q.id] ?? null}
+                          onError={(message) =>
+                            setFileErrors((prev) => ({ ...prev, [q.id]: message }))
                           }
                           disabled={isBusy}
                         />

@@ -1,6 +1,12 @@
-import { Checkbox, DatePicker, Input, Textarea } from "@/components/ui";
+import { useRef } from "react";
+import { Button, Checkbox, DatePicker, Input, Textarea } from "@/components/ui";
 import { RadioGroup, RadioGroupItem } from "@/components/ui";
-import type { RaStageQuestion } from "@/lib/ra-stages/types";
+import { BidderRaStagesValidationMessages } from "@/messages/bidder-ra-stages/messages";
+import {
+  DEFAULT_MAX_FILE_SIZE_MB,
+  type RaStageFileAnswer,
+  type RaStageQuestion,
+} from "@/lib/ra-stages/types";
 
 const FILE_TYPE_LABEL: Record<string, string> = {
   pdf: "PDF",
@@ -27,16 +33,58 @@ function fileAccept(allowedFileTypes: string[]): string | undefined {
   return allowedFileTypes.map((t) => ACCEPT_BY_FILE_TYPE[t] ?? "").filter(Boolean).join(",");
 }
 
-function fileHelpText(question: RaStageQuestion): string | null {
-  if (question.answerType !== "file_upload") return null;
-  const { allowedFileTypes, maxFileSizeMb } = question.fileUpload;
-  const parts: string[] = [];
-  if (allowedFileTypes.length > 0) {
-    const labels = allowedFileTypes.map((t) => FILE_TYPE_LABEL[t] ?? t);
-    parts.push(`Accepted: ${labels.join(", ")}`);
+/** The limit actually enforced by the API when the question leaves it blank. */
+function effectiveMaxFileSizeMb(question: RaStageQuestion): number {
+  return question.fileUpload.maxFileSizeMb ?? DEFAULT_MAX_FILE_SIZE_MB;
+}
+
+function acceptedTypesLabel(allowedFileTypes: string[]): string {
+  if (allowedFileTypes.length === 0) return "Any file type";
+  return allowedFileTypes.map((t) => FILE_TYPE_LABEL[t] ?? t).join(", ");
+}
+
+function fileHelpText(question: RaStageQuestion): string {
+  const { allowedFileTypes } = question.fileUpload;
+  // The size is always shown: a blank limit still has one, and a bidder who is
+  // not told it only finds out by having an upload rejected.
+  return `Accepted: ${acceptedTypesLabel(allowedFileTypes)} · up to ${effectiveMaxFileSizeMb(question)} MB`;
+}
+
+/** Extensions this question accepts, lowercase and without the dot. */
+function allowedExtensions(allowedFileTypes: string[]): string[] | null {
+  if (allowedFileTypes.length === 0) return null;
+  const extensions = allowedFileTypes.flatMap((t) =>
+    (ACCEPT_BY_FILE_TYPE[t] ?? "")
+      .split(",")
+      .map((e) => e.trim().replace(/^\./, "").toLowerCase())
+      .filter(Boolean),
+  );
+  return extensions.length > 0 ? extensions : null;
+}
+
+/**
+ * Rejects a file before it is ever held or uploaded, so an oversized pick costs
+ * the bidder nothing. Returns the message to show, or null when the file is fine.
+ */
+function validateSelectedFile(question: RaStageQuestion, file: File): string | null {
+  if (file.size === 0) return BidderRaStagesValidationMessages.FILE_EMPTY;
+
+  const allowed = allowedExtensions(question.fileUpload.allowedFileTypes);
+  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+  if (allowed && !allowed.includes(extension)) {
+    return BidderRaStagesValidationMessages.FILE_TYPE_NOT_ALLOWED_DETAIL(
+      acceptedTypesLabel(question.fileUpload.allowedFileTypes),
+    );
   }
-  if (maxFileSizeMb) parts.push(`Max ${maxFileSizeMb} MB`);
-  return parts.length > 0 ? parts.join(" · ") : null;
+
+  const limitMb = effectiveMaxFileSizeMb(question);
+  if (file.size > limitMb * 1024 * 1024) {
+    return BidderRaStagesValidationMessages.FILE_TOO_LARGE_DETAIL(
+      (file.size / (1024 * 1024)).toFixed(1),
+      limitMb,
+    );
+  }
+  return null;
 }
 
 type Props = {
@@ -45,6 +93,11 @@ type Props = {
   onChange: (value: string | string[]) => void;
   file: File | null;
   onFileChange: (file: File | null) => void;
+  /** Files already stored against this question from an earlier save. */
+  existingFiles?: RaStageFileAnswer[];
+  /** Validation message for this field, or null when it is valid. */
+  error?: string | null;
+  onError?: (message: string | null) => void;
   disabled?: boolean;
 };
 
@@ -54,8 +107,12 @@ export function QuestionAnswerField({
   onChange,
   file,
   onFileChange,
+  existingFiles,
+  error,
+  onError,
   disabled,
 }: Props) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   switch (question.answerType) {
     case "short_text":
@@ -143,17 +200,59 @@ export function QuestionAnswerField({
     }
 
     case "file_upload": {
-      const helpText = fileHelpText(question);
+      const stored = existingFiles ?? [];
       return (
         <div className="space-y-1.5">
+          <p className="text-muted-foreground text-xs">{fileHelpText(question)}</p>
           <Input
+            ref={fileInputRef}
             type="file"
             disabled={disabled}
+            aria-invalid={error ? true : undefined}
+            className={
+              error ? "border-destructive focus-visible:ring-destructive" : undefined
+            }
             accept={fileAccept(question.fileUpload.allowedFileTypes)}
-            onChange={(e) => onFileChange(e.target.files?.[0] ?? null)}
+            onChange={(e) => {
+              const selected = e.target.files?.[0] ?? null;
+              if (!selected) {
+                onError?.(null);
+                onFileChange(null);
+                return;
+              }
+              const message = validateSelectedFile(question, selected);
+              if (message) {
+                // Never hold an invalid file: clearing the input keeps what the
+                // bidder sees in step with what would actually be uploaded.
+                if (fileInputRef.current) fileInputRef.current.value = "";
+                onError?.(message);
+                onFileChange(null);
+                return;
+              }
+              onError?.(null);
+              onFileChange(selected);
+            }}
           />
-          {helpText ? (
-            <p className="text-muted-foreground text-xs">{helpText}</p>
+          {error ? <p className="text-destructive text-xs">{error}</p> : null}
+          {!error && !file && stored.length > 0 ? (
+            <p className="text-muted-foreground text-xs">
+              Saved:{" "}
+              {stored.map((f, i) => (
+                <span key={f.url || f.fileName}>
+                  {i > 0 ? ", " : null}
+                  <Button
+                    variant="link"
+                    href={f.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="h-auto p-0 text-xs"
+                  >
+                    {f.fileName}
+                  </Button>
+                </span>
+              ))}
+              . Choosing a new file replaces it.
+            </p>
           ) : null}
         </div>
       );

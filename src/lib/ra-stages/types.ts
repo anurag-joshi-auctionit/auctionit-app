@@ -48,6 +48,10 @@ export type RaStageAnswerType =
   | "multiple_choice"
   | "file_upload";
 
+/** Applied when a question leaves its max file size blank. Mirrors the API's
+ * DEFAULT_MAX_FILE_SIZE_MB, so the limit shown is the limit enforced. */
+export const DEFAULT_MAX_FILE_SIZE_MB = 10;
+
 export type RaStageQuestion = {
   id: string;
   question: string;
@@ -57,6 +61,28 @@ export type RaStageQuestion = {
   options: { value: string }[];
   fileUpload: { allowedFileTypes: string[]; maxFileSizeMb: number | null };
 };
+
+/** A file stored against a file_upload answer. */
+export type RaStageFileAnswer = {
+  /** The bidder's own filename — never the UUID storage name. */
+  fileName: string;
+  /** Presigned download URL, valid for one hour. */
+  url: string;
+};
+
+export type RaStageAnswerValue = string | string[] | RaStageFileAnswer[] | null;
+
+/** Narrows an answer to the file-upload shape. */
+export function isFileAnswer(
+  value: RaStageAnswerValue | undefined,
+): value is RaStageFileAnswer[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    typeof value[0] === "object" &&
+    value[0] !== null
+  );
+}
 
 export type RfqLot = {
   lotId: number;
@@ -80,7 +106,7 @@ export type MyRaStageDetail = {
   isShortlisted: boolean | null;
   rejectionReason: string | null;
   questions: RaStageQuestion[];
-  answers: Record<string, string | string[] | null>;
+  answers: Record<string, RaStageAnswerValue>;
   lots: RfqLot[];
 };
 
