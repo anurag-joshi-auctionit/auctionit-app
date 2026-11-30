@@ -1,5 +1,11 @@
-import { useRef } from "react";
-import { Button, Checkbox, DatePicker, Input, Textarea } from "@/components/ui";
+import {
+  Button,
+  Checkbox,
+  DatePicker,
+  Input,
+  InputFile,
+  Textarea,
+} from "@/components/ui";
 import { RadioGroup, RadioGroupItem } from "@/components/ui";
 import { BidderRaStagesValidationMessages } from "@/messages/bidder-ra-stages/messages";
 import {
@@ -112,8 +118,6 @@ export function QuestionAnswerField({
   onError,
   disabled,
 }: Props) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
   switch (question.answerType) {
     case "short_text":
       return (
@@ -203,18 +207,13 @@ export function QuestionAnswerField({
       const stored = existingFiles ?? [];
       return (
         <div className="space-y-1.5">
-          <p className="text-muted-foreground text-xs">{fileHelpText(question)}</p>
-          <Input
-            ref={fileInputRef}
-            type="file"
+          <InputFile
             disabled={disabled}
-            aria-invalid={error ? true : undefined}
-            className={
-              error ? "border-destructive focus-visible:ring-destructive" : undefined
-            }
             accept={fileAccept(question.fileUpload.allowedFileTypes)}
-            onChange={(e) => {
-              const selected = e.target.files?.[0] ?? null;
+            value={file}
+            hint={fileHelpText(question)}
+            error={error}
+            onChange={(selected) => {
               if (!selected) {
                 onError?.(null);
                 onFileChange(null);
@@ -222,9 +221,9 @@ export function QuestionAnswerField({
               }
               const message = validateSelectedFile(question, selected);
               if (message) {
-                // Never hold an invalid file: clearing the input keeps what the
-                // bidder sees in step with what would actually be uploaded.
-                if (fileInputRef.current) fileInputRef.current.value = "";
+                // Never hold an invalid file: dropping it keeps what the bidder
+                // sees in step with what would actually be uploaded. The card
+                // still shows `message`, so the rejection stays visible.
                 onError?.(message);
                 onFileChange(null);
                 return;
@@ -233,7 +232,6 @@ export function QuestionAnswerField({
               onFileChange(selected);
             }}
           />
-          {error ? <p className="text-destructive text-xs">{error}</p> : null}
           {!error && !file && stored.length > 0 ? (
             <p className="text-muted-foreground text-xs">
               Saved:{" "}

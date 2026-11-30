@@ -15,6 +15,7 @@ import {
   FormLabel,
   FormMessage,
   Input,
+  InputFile,
   toast,
 } from "@/components/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -70,7 +71,7 @@ export function BankAccountUpdateEditor({
       const account = values.bankAccount;
       const name = values.bankName;
       const ifsc = values.bankIfsc;
-      const cheque = values.cheque?.[0];
+      const cheque = values.cheque;
 
       const formData = new FormData();
       formData.append("bankAccount", account);
@@ -196,20 +197,18 @@ export function BankAccountUpdateEditor({
           <FormField
             control={form.control}
             name="cheque"
-            render={({ field: { value: _value, onChange, ...field } }) => (
+            render={({ field: { value, onChange, ...field } }) => (
               <FormItem>
                 <FormLabel required>Cancelled Cheque</FormLabel>
                 <FormControl>
-                  <Input
+                  <InputFile
                     {...field}
-                    type="file"
                     accept=".jpg,.jpeg,.png,.webp,.pdf"
-                    onChange={(e) => onChange(e.target.files)}
+                    value={value}
+                    onChange={onChange}
+                    hint={BiddersValidationMessages.DOCUMENT_FILE_HINT}
                   />
                 </FormControl>
-                <p className="text-muted-foreground text-xs">
-                  {BiddersValidationMessages.DOCUMENT_FILE_HINT}
-                </p>
                 <FormMessage />
               </FormItem>
             )}

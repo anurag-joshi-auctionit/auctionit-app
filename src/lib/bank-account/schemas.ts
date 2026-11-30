@@ -14,9 +14,9 @@ export const bankAccountUpdateSchema = z.object({
   bankIfsc: requiredText(V.BANK_IFSC_REQUIRED)
     .transform((v) => v.toUpperCase())
     .refine((v) => IFSC_REGEX.test(v), V.BANK_IFSC_INVALID),
-  // The cheque is a FileList from a file input; the server validates the
-  // decoded upload, so the form only checks that one was chosen.
-  cheque: z.custom<FileList | null>().refine((v) => v != null && v.length > 0, V.BANK_CHEQUE_REQUIRED),
+  // InputFile hands back a single File; the server validates the decoded
+  // upload, so the form only checks that one was chosen.
+  cheque: z.custom<File | null>().refine((v) => v != null, V.BANK_CHEQUE_REQUIRED),
 });
 
 export type BankAccountUpdateValues = z.input<typeof bankAccountUpdateSchema>;
