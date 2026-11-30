@@ -11,17 +11,12 @@ import {
   formatDateTime,
 } from "@/components/ui";
 import { useNavigate } from "react-router-dom";
-import { type RaStageKey, type RaStageWindow } from "@/hooks/use-ra-stage-windows";
+import { type RaStageWindow } from "@/hooks/use-ra-stage-windows";
+import { RA_STAGE_LABELS, raStageBadgeColor } from "@/lib/ra-stages/types";
 import { auctionDisplayLabel } from "@/lib/portal-display-labels";
 import {
   AuctionGroupAccordion,
 } from "@/components/auctions/auction-groups-shared";
-
-const STAGE_LABEL: Record<RaStageKey, string> = {
-  rfi: "RFI",
-  rfp: "RFP",
-  rfq: "RFQ",
-};
 
 type GroupedWindow = RaStageWindow & { clientId: null };
 
@@ -58,7 +53,7 @@ function ReviewStatusBadge({ w }: { w: RaStageWindow }) {
 
 function ActionCell({ w }: { w: RaStageWindow }) {
   const navigate = useNavigate();
-  const label = STAGE_LABEL[w.stageKey];
+  const label = RA_STAGE_LABELS[w.stageKey];
   const windowOpen =
     w.stageStatus === "published" &&
     (!w.startsAt || new Date(w.startsAt) <= new Date()) &&
@@ -112,7 +107,9 @@ export function RaStageWindowsBidder({ data }: { data: RaStageWindow[] }) {
                   <span className="font-medium">{auctionDisplayLabel(w.auctionNumber)}</span>
                 </TableCell>
                 <TableCell>
-                  <Badge>{STAGE_LABEL[w.stageKey]}</Badge>
+                  <Badge color={raStageBadgeColor(w.stageKey)}>
+                    {RA_STAGE_LABELS[w.stageKey]}
+                  </Badge>
                 </TableCell>
                 <TableCell className="whitespace-nowrap">
                   {w.startsAt ? formatDateTime(w.startsAt) ?? w.startsAt : "—"}

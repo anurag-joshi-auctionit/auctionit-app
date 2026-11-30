@@ -1,7 +1,10 @@
 import { useAuth } from "@/shared";
 import { useQuery } from "@tanstack/react-query";
 
-export type RaStageKey = "rfi" | "rfp" | "rfq";
+import type { RaStageKey } from "@/lib/ra-stages/types";
+
+/** Re-exported so existing importers of this hook keep working. */
+export type { RaStageKey };
 
 export type RaStageWindow = {
   auctionId: number;

@@ -1,3 +1,5 @@
+import type { BadgeColorPreset } from "@/components/ui/badge";
+
 export type RaStageKey = "rfi" | "rfp" | "rfq";
 
 export const RA_STAGE_LABELS: Record<RaStageKey, string> = {
@@ -5,6 +7,21 @@ export const RA_STAGE_LABELS: Record<RaStageKey, string> = {
   rfp: "RFP",
   rfq: "RFQ",
 };
+
+/** Stage identity colours, one per stage, kept far apart in hue (blue 226deg,
+ * purple 263deg, emerald 163deg) so the three stages stay distinct in both themes.
+ * Kept in step with the admin app's AUCTION_STAGE_COLORS. */
+export const RA_STAGE_COLORS: Record<RaStageKey, BadgeColorPreset> = {
+  rfi: "blue",
+  rfp: "purple",
+  rfq: "emerald",
+};
+
+/** Tolerant lookup for backend-supplied stage strings (e.g. "RFQ"); grey when unknown. */
+export function raStageBadgeColor(key: string): BadgeColorPreset {
+  const normalised = key.trim().toLowerCase() as RaStageKey;
+  return RA_STAGE_COLORS[normalised] ?? "grey";
+}
 
 export const RA_STAGE_FULL_LABELS: Record<RaStageKey, string> = {
   rfi: "Request for Information (RFI)",

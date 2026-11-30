@@ -13,7 +13,7 @@ import {
   type ParticipatedLot,
 } from "@/components/auctions/participated-lots-table";
 import { useMyRaStageInvitationsQuery } from "@/lib/ra-stages/queries";
-import { RA_STAGE_LABELS } from "@/lib/ra-stages/types";
+import { RA_STAGE_LABELS, raStageBadgeColor } from "@/lib/ra-stages/types";
 
 type LiveState = "live" | "upcoming";
 
@@ -46,16 +46,19 @@ function RaStageInvitationsSection({ auctionId }: { auctionId: number }) {
         <div className="flex flex-wrap items-center gap-3">
           {invitations.map((inv) => (
             <div key={inv.stageKey} className="flex items-center gap-2">
+              <Badge color={raStageBadgeColor(inv.stageKey)}>
+                {RA_STAGE_LABELS[inv.stageKey]}
+              </Badge>
               <Badge
-                variant={
+                color={
                   inv.isShortlisted === true
-                    ? "success"
+                    ? "green"
                     : inv.isShortlisted === false
-                      ? "destructive"
-                      : "secondary"
+                      ? "red"
+                      : "grey"
                 }
               >
-                {RA_STAGE_LABELS[inv.stageKey]} — {inv.status === "submitted" ? "Submitted" : "Pending"}
+                {inv.status === "submitted" ? "Submitted" : "Pending"}
               </Badge>
               <Button
                 variant="outline"
