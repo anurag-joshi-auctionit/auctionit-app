@@ -218,11 +218,6 @@ export function RaStageResponsePageBidder() {
     validAuctionId ? auctionId : undefined,
     stageKey,
   );
-  const rfiQuery = useMyRaStageQuery(
-    stageKey === "rfp" && validAuctionId ? auctionId : undefined,
-    "rfi",
-  );
-  const rfiDetail = rfiQuery.data;
   const submitMutation = useSubmitRaStageResponseMutation(
     auctionId,
     stageKey ?? "rfi",
@@ -299,24 +294,6 @@ export function RaStageResponsePageBidder() {
   // An invalid pick is never held in state, so saving with one would silently
   // drop it — block both actions until the bidder resolves it.
   const hasFileError = Object.values(fileErrors).some((message) => message != null);
-
-  const handleCopyFromRfi = () => {
-    if (!rfiDetail || !detail) return;
-    const fileUploadQuestionIds = new Set(
-      detail.questions
-        .filter((q) => q.answerType === "file_upload")
-        .map((q) => q.id),
-    );
-    setAnswers((prev) => {
-      const copied: RaStageAnswerDraft = { ...prev };
-      for (const [qId, val] of Object.entries(rfiDetail.answers)) {
-        if (!fileUploadQuestionIds.has(qId) && val != null && !isFileAnswer(val)) {
-          copied[qId] = val as string | string[];
-        }
-      }
-      return copied;
-    });
-  };
 
   return (
     <div className="space-y-6 p-4">
@@ -464,19 +441,6 @@ export function RaStageResponsePageBidder() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-semibold">Questions</h3>
-                {stageKey === "rfp" &&
-                rfiDetail?.responseStatus === "submitted" &&
-                detail.stageStatus === "published" &&
-                detail.responseStatus !== "submitted" ? (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleCopyFromRfi}
-                    disabled={isBusy}
-                  >
-                    Copy from RFI
-                  </Button>
-                ) : null}
               </div>
               {detail.responseStatus === "submitted" ? (
                 <div className="space-y-4">
