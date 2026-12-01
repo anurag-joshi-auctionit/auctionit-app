@@ -10,6 +10,7 @@ import {
 } from "@/components/ui";
 import {
   bidDirectionFor,
+  lotDisplayStatus,
   lotStartLeft,
   maxBidFor,
   minBidFor,
@@ -100,10 +101,10 @@ export function BidCell({
   const nextBid = minBidFor(boundsLot, direction);
   const extreme = maxBidFor(boundsLot, direction);
   const notStarted = lotStartLeft(lot, lot.receivedAt) > 0;
-  // Server-confirmed only: `lot.closed` never flips while a no-bid extension
-  // is pending, so gating on the local countdown as well would lock bidders
-  // out exactly when a trailing bid is most likely to trigger that extension.
-  const closed = lot.closed;
+  // Bidding closes at T-1s (server BID_CUTOFF_SEC): from then the lot is
+  // "processing" (end-of-life resolver owns the final second) and controls lock.
+  const closed =
+    lot.closed || lotDisplayStatus(lot, lot.receivedAt) === "processing";
 
   if (tncRequired || notStarted || closed) {
     return <span className="text-muted-foreground">—</span>;
