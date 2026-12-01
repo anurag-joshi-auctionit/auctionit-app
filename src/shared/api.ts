@@ -1,3 +1,4 @@
+import { ApiTransportMessages } from "@/messages/common/messages";
 import type { SessionUser } from "./types";
 
 export type OtpChannel = "email" | "sms";
@@ -21,12 +22,28 @@ export type LoginResponse =
       sessionToken?: string;
     };
 
+/**
+ * Statuses the gateway in front of the API raises on its own, so the response
+ * has no body to read.
+ *
+ * A map rather than a `>= 502` range test on purpose: 501 and 505 mean the
+ * request was malformed or misrouted, which is a bug to report, not an outage
+ * to retry — those keep showing their code via `UNEXPECTED`.
+ */
+const GATEWAY_STATUS_MESSAGES: Record<number, string> = {
+  502: ApiTransportMessages.SERVER_UNREACHABLE,
+  503: ApiTransportMessages.SERVER_UNREACHABLE,
+  504: ApiTransportMessages.SERVER_TIMEOUT,
+};
+
 function apiErrorMessage(
   status: number,
   body: unknown,
   message?: string,
 ): string {
   if (message) return message;
+  // A body always wins: a 503 that does carry a reason (a maintenance window,
+  // say) should show it rather than the generic outage line.
   if (
     body &&
     typeof body === "object" &&
@@ -35,7 +52,9 @@ function apiErrorMessage(
   ) {
     return (body as { error: string }).error;
   }
-  return `API ${status}`;
+  return (
+    GATEWAY_STATUS_MESSAGES[status] ?? ApiTransportMessages.UNEXPECTED(status)
+  );
 }
 
 export class ApiError extends Error {

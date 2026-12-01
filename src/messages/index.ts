@@ -10,6 +10,7 @@ export * from "./bidder-dashboard/messages";
 export * from "./bidder-ra-stages/messages";
 export * from "./bidders/messages";
 export * from "./client-dashboard/messages";
+export * from "./common/messages";
 export * from "./emd/messages";
 export * from "./reports/messages";
 export * from "./subscriptions/messages";

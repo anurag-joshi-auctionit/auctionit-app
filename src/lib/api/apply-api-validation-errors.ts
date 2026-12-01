@@ -1,3 +1,4 @@
+import { ApiTransportMessages } from "@/messages/common/messages";
 import { ApiError } from "@/shared";
 import type {
   FieldErrors,
@@ -137,6 +138,27 @@ export function clearServerErrors<
 }
 
 /**
+ * `fetch` rejects with a `TypeError` when the request never left the browser —
+ * the server is down, DNS failed, the connection dropped — and that message
+ * ("Failed to fetch" in Chrome, "NetworkError when attempting to fetch
+ * resource." in Firefox, "Load failed" in Safari, "fetch failed" under undici)
+ * is not something to show a bidder. The wording is the only way to tell it
+ * apart from an ordinary programming `TypeError` thrown inside a submit
+ * handler, so anything that does not match keeps its own message.
+ *
+ * A body-less 5xx needs no handling here: `ApiError` already carries the
+ * gateway copy as its message (see `apiErrorMessage` in `shared/api.ts`).
+ */
+const NETWORK_FAILURE = /fetch|network|load failed/i;
+
+function nonValidationMessage(err: unknown, fallback: string): string {
+  if (err instanceof TypeError && NETWORK_FAILURE.test(err.message)) {
+    return ApiTransportMessages.OFFLINE;
+  }
+  return err instanceof Error && err.message ? err.message : fallback;
+}
+
+/**
  * Apply server `fieldErrors` onto a react-hook-form instance (with optional
  * API→form path remapping). Toasts only when nothing can be shown under a field
  * (unmapped keys or non-validation failures) — mapped field errors stay quiet.
@@ -160,7 +182,7 @@ export function applyFormApiErrors<
   const validation = getValidationErrorBody(err);
   if (validation) assertEnvelopeShape(validation, opts.fallbackMessage);
   if (!validation?.fieldErrors) {
-    toast.error(err instanceof Error ? err.message : opts.fallbackMessage);
+    toast.error(nonValidationMessage(err, opts.fallbackMessage));
     return false;
   }
 
