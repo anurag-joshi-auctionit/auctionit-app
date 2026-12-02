@@ -13,7 +13,6 @@ import type { MergedLot } from "@/lib/use-live-auction";
 import {
   formatCountdown,
   hasStandingBid,
-  isReverseAuction,
   lotDisplayStatus,
   lotStartLeft,
   lotTimeLeft,
@@ -330,35 +329,33 @@ function createLiveAuctionTableColumns({
               : "text-foreground",
         );
 
+        // Rank-based lots show the bidder's own bid; others show the standing bid.
+        const label = lot.isRankBased ? "Your Bid" : "Winning";
+        const amount = lot.isRankBased
+          ? lot.yourBid
+          : standing
+            ? lot.currentBid
+            : null;
+        const showStart = !lot.isRankBased && lot.startBidPrice != null;
+        const rank = lot.isRankBased && amount != null ? lot.yourRank : null;
+
         return (
           <div className="flex flex-col gap-0.5 leading-tight">
-            {lot.isRankBased || lot.startBidPrice == null ? null : (
+            {showStart ? (
               <span className="tabular-nums">
                 Start: {formatCurrency(lot.startBidPrice)}
               </span>
-            )}
-            {lot.isRankBased ? (
-              lot.yourBid != null ? (
-                <span className="flex items-center gap-1.5">
-                  <span className={standingClass}>
-                    Your Bid: {formatCurrency(lot.yourBid)}
-                  </span>
-                  {lot.yourRank != null ? (
-                    <Badge color={lot.yourRank === 1 ? "green" : "grey"}>
-                      {LiveBidMessages.RANK_BADGE(lot.yourRank)}
-                    </Badge>
-                  ) : null}
-                </span>
-              ) : (
-                <span className="text-muted-foreground">Your Bid: —</span>
-              )
-            ) : standing ? (
-              <span className={standingClass}>
-                {isReverseAuction(lot.auctionType) ? "Lowest" : "Winning"}: {formatCurrency(lot.currentBid)}
+            ) : null}
+            <span className="flex items-center gap-1.5">
+              <span className={amount != null ? standingClass : "text-muted-foreground"}>
+                {label}: {amount != null ? formatCurrency(amount) : "—"}
               </span>
-            ) : (
-              <span className="text-muted-foreground">{isReverseAuction(lot.auctionType) ? "Lowest" : "Winning"}: —</span>
-            )}
+              {rank != null ? (
+                <Badge color={rank === 1 ? "green" : "grey"}>
+                  {LiveBidMessages.RANK_BADGE(rank)}
+                </Badge>
+              ) : null}
+            </span>
           </div>
         );
       },
