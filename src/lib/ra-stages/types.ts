@@ -48,8 +48,8 @@ export type RaStageAnswerType =
   | "multiple_choice"
   | "file_upload";
 
-/** Applied when a question leaves its max file size blank. Mirrors the API's
- * DEFAULT_MAX_FILE_SIZE_MB, so the limit shown is the limit enforced. */
+/** Fallback for a file whose type has no limit in the payload. Mirrors the API's
+ * DEFAULT_MAX_FILE_SIZE_MB. */
 export const DEFAULT_MAX_FILE_SIZE_MB = 10;
 
 export type RaStageQuestion = {
@@ -59,7 +59,16 @@ export type RaStageQuestion = {
   weight: number;
   required: boolean;
   options: { value: string }[];
-  fileUpload: { allowedFileTypes: string[]; maxFileSizeMb: number | null };
+  fileUpload: {
+    allowedFileTypes: string[];
+    /** The question's own cap, if any. Already folded into `maxFileSizeMbByType`. */
+    maxFileSizeMb: number | null;
+    /**
+     * Limit in MB per allowed file type, resolved by the API from the Masters
+     * setting and the question's cap. The API enforces the same numbers.
+     */
+    maxFileSizeMbByType: Record<string, number>;
+  };
 };
 
 /** A file stored against a file_upload answer. */

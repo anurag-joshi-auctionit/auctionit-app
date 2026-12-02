@@ -39,9 +39,31 @@ function fileAccept(allowedFileTypes: string[]): string | undefined {
   return allowedFileTypes.map((t) => ACCEPT_BY_FILE_TYPE[t] ?? "").filter(Boolean).join(",");
 }
 
-/** The limit actually enforced by the API when the question leaves it blank. */
-function effectiveMaxFileSizeMb(question: RaStageQuestion): number {
-  return question.fileUpload.maxFileSizeMb ?? DEFAULT_MAX_FILE_SIZE_MB;
+/** The file-type category an extension belongs to, among the question's allowed types. */
+function fileTypeForExtension(question: RaStageQuestion, extension: string): string | null {
+  const { allowedFileTypes } = question.fileUpload;
+  const candidates = allowedFileTypes.length > 0 ? allowedFileTypes : Object.keys(ACCEPT_BY_FILE_TYPE);
+  return (
+    candidates.find((t) =>
+      (ACCEPT_BY_FILE_TYPE[t] ?? "")
+        .split(",")
+        .some((e) => e.trim().replace(/^\./, "").toLowerCase() === extension),
+    ) ?? null
+  );
+}
+
+/** The limit the API enforces for a file with this extension. */
+function effectiveMaxFileSizeMb(question: RaStageQuestion, extension: string): number {
+  const type = fileTypeForExtension(question, extension);
+  return (type && question.fileUpload.maxFileSizeMbByType[type]) || DEFAULT_MAX_FILE_SIZE_MB;
+}
+
+/** `"10 MB"` when every allowed type shares a limit, else `"PDF 10 MB, Video 100 MB"`. */
+function sizeLimitLabel(question: RaStageQuestion): string {
+  const entries = Object.entries(question.fileUpload.maxFileSizeMbByType);
+  if (entries.length === 0) return `${DEFAULT_MAX_FILE_SIZE_MB} MB`;
+  if (new Set(entries.map(([, mb]) => mb)).size === 1) return `${entries[0]![1]} MB`;
+  return entries.map(([t, mb]) => `${FILE_TYPE_LABEL[t] ?? t} ${mb} MB`).join(", ");
 }
 
 function acceptedTypesLabel(allowedFileTypes: string[]): string {
@@ -53,7 +75,7 @@ function fileHelpText(question: RaStageQuestion): string {
   const { allowedFileTypes } = question.fileUpload;
   // The size is always shown: a blank limit still has one, and a bidder who is
   // not told it only finds out by having an upload rejected.
-  return `Accepted: ${acceptedTypesLabel(allowedFileTypes)} · up to ${effectiveMaxFileSizeMb(question)} MB`;
+  return `Accepted: ${acceptedTypesLabel(allowedFileTypes)} · up to ${sizeLimitLabel(question)}`;
 }
 
 /** Extensions this question accepts, lowercase and without the dot. */
@@ -83,7 +105,7 @@ function validateSelectedFile(question: RaStageQuestion, file: File): string | n
     );
   }
 
-  const limitMb = effectiveMaxFileSizeMb(question);
+  const limitMb = effectiveMaxFileSizeMb(question, extension);
   if (file.size > limitMb * 1024 * 1024) {
     return BidderRaStagesValidationMessages.FILE_TOO_LARGE_DETAIL(
       (file.size / (1024 * 1024)).toFixed(1),
