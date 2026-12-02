@@ -1,4 +1,8 @@
 import {
+  AuctionIdBadge,
+  AuctionTypeBadge,
+} from "@/components/auctions/auction-type-badge";
+import {
   Badge,
   Button,
   DataPanelError,
@@ -134,6 +138,8 @@ function AuctionDetailsCell({
       ) : (
         <span className="font-medium wrap-break-word">{label}</span>
       )}
+      <AuctionIdBadge id={auction.auctionId} />
+      <AuctionTypeBadge type={auction.auctionType} />
       {showStatusBadge ? <StatusBadge status={auction.status} /> : null}
     </div>
   );

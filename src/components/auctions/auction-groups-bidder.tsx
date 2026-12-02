@@ -1,3 +1,7 @@
+import {
+  AuctionIdBadge,
+  AuctionTypeBadge,
+} from "@/components/auctions/auction-type-badge";
 import { ApiError, useAuth } from "@/shared";
 import { BidderPortalAuctionMessages } from "@/messages/auctions/messages";
 import {
@@ -108,6 +112,8 @@ function AuctionDetailsCell({
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">
       {control}
+      <AuctionIdBadge id={auction.id} />
+      <AuctionTypeBadge type={auction.auctionType} />
       {bucket === "today" && auction.liveState ? (
         <StatusBadge liveState={auction.liveState} />
       ) : null}

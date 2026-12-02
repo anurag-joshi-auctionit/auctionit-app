@@ -1,4 +1,5 @@
 import { formatDate, PageHeader, Separator } from "@/components/ui";
+import { auctionTypeLabel } from "@/lib/auction-type";
 import { auctionDisplayLabel } from "@/lib/portal-display-labels";
 
 export type AuctionDetailHeaderAuction = {
@@ -8,17 +9,12 @@ export type AuctionDetailHeaderAuction = {
   auctionDate: string | null;
 };
 
-function titleCaseAuctionType(value: string | null): string | null {
-  if (!value) return null;
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
-
 export function AuctionDetailHeader({
   auction,
 }: {
   auction: AuctionDetailHeaderAuction;
 }) {
-  const auctionType = titleCaseAuctionType(auction.auctionType);
+  const auctionType = auctionTypeLabel(auction.auctionType);
 
   return (
     <PageHeader
