@@ -1,4 +1,7 @@
-import { BidderRaStagesStatusMessages } from "@/messages/bidder-ra-stages/messages";
+import {
+  BidderRaStagesReopenMessages,
+  BidderRaStagesStatusMessages,
+} from "@/messages/bidder-ra-stages/messages";
 import { ApiError } from "@/shared";
 import {
   Badge,
@@ -14,7 +17,7 @@ import {
   toast,
   type ColumnDef,
 } from "@/components/ui";
-import { Edit05, Loading01, Save01 } from "@untitledui/icons";
+import { Edit05, Loading01, RefreshCcw01, Save01 } from "@untitledui/icons";
 import React, { useMemo, useRef, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { QuestionAnswerField } from "@/components/ra-stages/question-answer-field";
@@ -291,6 +294,12 @@ export function RaStageResponsePageBidder() {
   };
 
   const isBusy = submitMutation.isPending || draftMutation.isPending;
+  // An admin reopen lets this bidder write even though the stage window is shut.
+  const isReopened = detail?.reopen != null;
+  const canWrite =
+    detail != null &&
+    detail.responseStatus !== "submitted" &&
+    (detail.stageStatus === "published" || isReopened);
   // An invalid pick is never held in state, so saving with one would silently
   // drop it — block both actions until the bidder resolves it.
   const hasFileError = Object.values(fileErrors).some((message) => message != null);
@@ -301,9 +310,7 @@ export function RaStageResponsePageBidder() {
         title={stageLabel}
         description={undefined}
         actions={
-          detail &&
-          detail.responseStatus !== "submitted" &&
-          detail.stageStatus === "published" ? (
+          canWrite ? (
             <div className="flex flex-wrap gap-3">
               <Button onClick={handleSaveDraft} disabled={isBusy || hasFileError}>
                 {draftMutation.isPending ? (
@@ -319,12 +326,34 @@ export function RaStageResponsePageBidder() {
                 ) : (
                   <Save01 className="size-4" />
                 )}
-                Submit Response
+                {isReopened ? "Resubmit Response" : "Submit Response"}
               </Button>
             </div>
           ) : undefined
         }
       />
+
+      {detail?.reopen ? (
+        <div className="border-purple-foreground/20 bg-purple-background text-purple-foreground flex gap-3 rounded-lg border p-4">
+          <RefreshCcw01 className="mt-0.5 size-5 shrink-0" />
+          <div className="space-y-1 text-sm">
+            <p className="font-semibold">
+              {BidderRaStagesReopenMessages.BANNER_TITLE(stageLabel)}
+            </p>
+            <p>
+              {BidderRaStagesReopenMessages.BANNER_BODY(
+                formatDateTime(detail.reopen.reopenUntil) ?? detail.reopen.reopenUntil,
+                detail.reopen.submittedAt
+                  ? (formatDateTime(detail.reopen.submittedAt) ?? detail.reopen.submittedAt)
+                  : null,
+              )}
+            </p>
+            {detail.reopen.reason ? (
+              <p>{BidderRaStagesReopenMessages.BANNER_REASON(detail.reopen.reason)}</p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       {query.isLoading ? (
         <Skeleton className="h-64 w-full" />
@@ -374,14 +403,18 @@ export function RaStageResponsePageBidder() {
                   <div className="mt-0.5">
                     <Badge
                       color={
-                        detail.responseStatus === "submitted"
+                        isReopened
+                          ? "purple"
+                          : detail.responseStatus === "submitted"
                           ? "green"
                           : detail.responseStatus === "draft"
                             ? "yellow"
                             : "blue"
                       }
                     >
-                      {RESPONSE_STATUS_LABEL[detail.responseStatus]}
+                      {isReopened
+                        ? BidderRaStagesReopenMessages.BADGE
+                        : RESPONSE_STATUS_LABEL[detail.responseStatus]}
                     </Badge>
                   </div>
                 </div>
@@ -413,7 +446,8 @@ export function RaStageResponsePageBidder() {
 
           {/* Stage not open */}
           {detail.responseStatus !== "submitted" &&
-          detail.stageStatus !== "published" ? (
+          detail.stageStatus !== "published" &&
+          !isReopened ? (
             <DataPanelError
               title="Stage not open"
               message={
@@ -429,7 +463,7 @@ export function RaStageResponsePageBidder() {
             <RfqLotsTable
               lots={detail.lots}
               isSubmitted={detail.responseStatus === "submitted"}
-              stageOpen={detail.stageStatus === "published"}
+              stageOpen={detail.stageStatus === "published" || isReopened}
               isBusy={isBusy}
               lotQuotes={lotQuotes}
               setLotQuotes={setLotQuotes}
@@ -462,7 +496,7 @@ export function RaStageResponsePageBidder() {
                     </div>
                   ))}
                 </div>
-              ) : detail.stageStatus === "published" ? (
+              ) : detail.stageStatus === "published" || isReopened ? (
                 <div className="space-y-4">
                   {detail.questions.map((q, i) => (
                     <div key={q.id} className="space-y-2">

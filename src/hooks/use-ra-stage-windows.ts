@@ -16,6 +16,8 @@ export type RaStageWindow = {
   endsAt: string | null;
   responseStatus: "invited" | "draft" | "submitted";
   isShortlisted: boolean | null;
+  /** Deadline of an active admin reopen; null otherwise. */
+  reopenUntil: string | null;
 };
 
 export function useRaStageWindows() {

@@ -1,4 +1,7 @@
-import { BidderRaStagesStatusMessages } from "@/messages/bidder-ra-stages/messages";
+import {
+  BidderRaStagesReopenMessages,
+  BidderRaStagesStatusMessages,
+} from "@/messages/bidder-ra-stages/messages";
 import {
   Badge,
   Button,
@@ -39,7 +42,9 @@ const RESPONSE_STATUS_LABEL: Record<RaStageWindow["responseStatus"], string> = {
   submitted: "Submitted",
 };
 
-function ResponseStatusBadge({ status }: { status: RaStageWindow["responseStatus"] }) {
+function ResponseStatusBadge({ w }: { w: RaStageWindow }) {
+  if (w.reopenUntil) return <Badge color="purple">{BidderRaStagesReopenMessages.BADGE}</Badge>;
+  const status = w.responseStatus;
   const color = status === "submitted" ? "green" : status === "draft" ? "yellow" : "blue";
   return <Badge color={color}>{RESPONSE_STATUS_LABEL[status]}</Badge>;
 }
@@ -64,6 +69,10 @@ function ActionCell({ w }: { w: RaStageWindow }) {
 
   if (w.responseStatus === "submitted") {
     return <Button size="sm" onClick={go}>View {label}</Button>;
+  }
+  // An admin reopen lets the bidder back in even though the stage window is shut.
+  if (w.reopenUntil) {
+    return <Button size="sm" onClick={go}>Update {label}</Button>;
   }
   if (windowOpen && (w.responseStatus === "invited" || w.responseStatus === "draft")) {
     return (
@@ -118,7 +127,7 @@ export function RaStageWindowsBidder({ data }: { data: RaStageWindow[] }) {
                   {w.endsAt ? formatDateTime(w.endsAt) ?? w.endsAt : "—"}
                 </TableCell>
                 <TableCell>
-                  <ResponseStatusBadge status={w.responseStatus} />
+                  <ResponseStatusBadge w={w} />
                 </TableCell>
                 <TableCell>
                   <ReviewStatusBadge w={w} />

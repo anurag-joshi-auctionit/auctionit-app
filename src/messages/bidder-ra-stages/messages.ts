@@ -22,6 +22,17 @@ export const BidderRaStagesSuccessMessages = {
   DRAFT_SAVED: "Draft saved",
 } as const;
 
+export const BidderRaStagesReopenMessages = {
+  BADGE: "Reopened",
+  BANNER_TITLE: (stageLabel: string) =>
+    `The admin has reopened your ${stageLabel} submission for changes.`,
+  BANNER_BODY: (deadline: string, previousSubmittedAt: string | null) =>
+    previousSubmittedAt
+      ? `Update your response and resubmit by ${deadline}. If you do not resubmit by then, your previous submission (${previousSubmittedAt}) stands.`
+      : `Update your response and resubmit by ${deadline}. If you do not resubmit by then, your previous submission stands.`,
+  BANNER_REASON: (reason: string) => `Reason: ${reason}`,
+} as const;
+
 export const BidderRaStagesStatusMessages = {
   UNDER_REVIEW: "Under Review",
   SHORTLISTED: "Shortlisted",

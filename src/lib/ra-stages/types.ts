@@ -103,6 +103,15 @@ export type RfqLot = {
   quotedAmount: string | null;
 };
 
+/** Present while the admin has reopened this response for the bidder. */
+export type RaStageReopen = {
+  reopenedAt: string;
+  reopenUntil: string;
+  reason: string | null;
+  /** When the submission that stands if the bidder does nothing was made. */
+  submittedAt: string | null;
+};
+
 export type MyRaStageDetail = {
   stageKey: RaStageKey;
   stageStatus: RaStageStatus;
@@ -114,6 +123,7 @@ export type MyRaStageDetail = {
   responseStatus: RaStageResponseStatus;
   isShortlisted: boolean | null;
   rejectionReason: string | null;
+  reopen: RaStageReopen | null;
   questions: RaStageQuestion[];
   answers: Record<string, RaStageAnswerValue>;
   lots: RfqLot[];
