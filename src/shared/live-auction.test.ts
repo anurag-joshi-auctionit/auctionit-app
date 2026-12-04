@@ -427,6 +427,19 @@ describe("mergeYourStatus / patchSnapshotLot standing", () => {
     expect(merged.lots[0]!.yourStatus).toBe("outbid");
   });
 
+  it("drops lots a shared snapshot adds beyond a bidder's personal set", () => {
+    const prev = baseSnap([baseLot({ id: 1, yourStatus: "none" })]);
+    const incoming = baseSnap([baseLot({ id: 1 }), baseLot({ id: 2 })]);
+    const merged = mergeSnapshot(prev, incoming);
+    expect(merged.lots.map((l) => l.id)).toEqual([1]);
+  });
+
+  it("keeps new lots for sessions that are not personalised", () => {
+    const prev = baseSnap([baseLot({ id: 1 })]);
+    const incoming = baseSnap([baseLot({ id: 1 }), baseLot({ id: 2 })]);
+    expect(mergeSnapshot(prev, incoming).lots.map((l) => l.id)).toEqual([1, 2]);
+  });
+
   it("clears standing when a personalized snapshot sends none", () => {
     // Join / resync after the only winning bid bid was removed.
     const prev = baseSnap([

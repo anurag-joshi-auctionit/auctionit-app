@@ -370,9 +370,17 @@ export function mergeSnapshot(
 ): LiveAuctionSnapshot {
   if (!prev) return next;
   const prevById = new Map(prev.lots.map((l) => [l.id, l]));
+  // A shared room snapshot (no personal standing on any lot) carries every lot
+  // of the auction, including ones this bidder was not given. Keep it to the
+  // lots the personalised join snapshot already granted; additions and restores
+  // arrive through a refreshed personal snapshot.
+  // Only bidder sessions are personalised, so client/admin views are untouched.
+  const prevPersonal = prev.lots.some((l) => l.yourStatus !== undefined);
+  const isShared =
+    prevPersonal && next.lots.every((l) => l.yourStatus === undefined);
   return {
     ...next,
-    lots: next.lots.map((lot) => {
+    lots: (isShared ? next.lots.filter((l) => prevById.has(l.id)) : next.lots).map((lot) => {
       const old = prevById.get(lot.id);
       if (!old) return lot;
       if (isStaleRev(old.rev, lot.rev)) return old;
