@@ -689,6 +689,31 @@ export function useLiveAuctions(
     channelRef.current?.refresh();
   }, []);
 
+  // Safety net: a lot stuck in "processing" means the server's end-of-life push
+  // never reached us. Ask for a fresh snapshot once per lot anchor instead of
+  // waiting for the periodic resync.
+  const lotsRef = useRef(lots);
+  lotsRef.current = lots;
+  useEffect(() => {
+    const asked = new Set<string>();
+    const t = setInterval(() => {
+      const now = Date.now();
+      let need = false;
+      for (const lot of lotsRef.current) {
+        if (lotDisplayStatus(lot, lot.receivedAt, now) !== "processing") continue;
+        if (lotTimeLeft(lot, lot.receivedAt, now) > 0) continue;
+        const pastEndMs = now - (lot.receivedAt + lot.timeLeftSec * 1000);
+        if (pastEndMs < PROCESSING_REFRESH_AFTER_MS) continue;
+        const key = `${lot.id}:${lot.receivedAt}`;
+        if (asked.has(key)) continue;
+        asked.add(key);
+        need = true;
+      }
+      if (need) channelRef.current?.refresh();
+    }, 1000);
+    return () => clearInterval(t);
+  }, []);
+
   const hasSnapshot =
     auctionIds.length > 0 && auctionIds.every((id) => byId.has(id));
 
@@ -754,6 +779,9 @@ export function lotStartLeft(
  * the server, which only resolves (and broadcasts) on its next ~2s tick.
  */
 export const LOT_PROCESSING_LEAD_SEC = 1;
+
+/** How long past its local end a lot may sit in "processing" before we re-sync. */
+const PROCESSING_REFRESH_AFTER_MS = 2000;
 
 export type LotDisplayStatus = "not_started" | "open" | "processing" | "closed";
 
